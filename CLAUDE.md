@@ -1,0 +1,38 @@
+# Carrot: project handoff
+
+Latest source: December 2, 2026. Repository: https://github.com/prakshigambhir/cartis-stable. Live site: https://feedmecarrot.vercel.app. This release synchronizes the current source with GitHub main; verify DEPLOYMENT_STATUS.md before deploying.
+
+## Architecture
+Plain HTML/CSS and classic JavaScript; hash routes; no React/bundler/build. Keep index.html script order: modules wrap render() and clearWorkspaceMemory(). Root files are the shipping source.
+
+- account.js: email/password signup, confirmation, Google OAuth client, profile after authentication, returning-user login. Google users do not need a separate Carrot password.
+- cloud.js: Supabase Auth, owner-pinned API clients, revision-safe cartis_workspaces snapshots and private cartis-private media.
+- workspace.js and notifications.js: horse workspace, daily logs/plans, reminders and time slots.
+- sections.js/navigation.js: Stable, Research center, Auction and contextual Back within sections.
+- experts.js/research.js: owner case intake, private anonymous-copy preparation, qualified vet reservation, independent second reviewer. Profile roles do not confer qualification or administrator permissions.
+- horse-upload.js: optional photos/videos on Add/Edit horse, previews/removal, portrait choice, private gallery. Compressed photos stay in snapshots; video IDs resolve through owner-scoped IndexedDB and private cloud media manifests.
+- discovery.js: country/city/discipline and next30/90 days, whole calendar year or custom inclusive date ranges. This is a selected catalogue, not an exhaustive live events feed.
+- auction-availability.js: Coming soon; retains drafts, blocks trading/public buyer screens.
+- profile-menu.js: sidebar-bottom avatar with only Your profile and Sign out.
+
+Inter font, white/soft grey/charcoal/brown palette, compact text and soft rounded controls. Final style layers include stable-layout.css, horse-upload.css, events-layout.css, profile-menu.css, ui-refinement.css. Avoid banners, giant text, unnecessary CTAs, arbitrary divider lines and nested scrolling.
+
+## Workflow and privacy decisions
+Owner uploads a case. An eligible existing verified vet is reserved immediately and sees only opaque case metadata while anonymous evidence is pending. Administrator checks a separate anonymous copy before evidence access. First submission passes to a different qualified second reviewer, without exposing first-review notes or owner identity. My cases shows generic Submitted/In review/Complete progress and omits reviewer settings/privacy disclosure. Never invent privacy approvals, qualifications, findings, AI predictions, evaluation scores or clinical-validity claims.
+
+Public/buyer media remains explicitly disabled. Keep listing-media verify_jwt=true, private buckets and existing RLS. Do not enable public sales/media or signed buyer URLs without authorization. Passport/UELN/AI extraction remain interface/plan-only; no identity backend or document-to-AI transmission is approved. No automatic training or diagnosis. Do not delete existing QA accounts/records without permission.
+
+## Live backend status
+The existing Supabase project feedmecarrot (reference odyzwnxidtxjughigycn) was resumed with owner approval on December 2, 2026. All three research migrations below were applied live in order. The eight function bodies were hash-checked against local sources, nine tables have RLS, all three app media buckets are private, and anonymous research RPC/raw-table access is denied. Four existing workspaces were preserved. Do not rerun the table-creation migrations.
+
+Installed: 20261120_expert_review.sql, 20261201_research_case_workflow.sql, 20261201_research_assignment_reservations.sql. There are currently zero research administrator accounts and zero verified experts. Bootstrap an administrator only from an explicitly authorized existing user UUID; never guess or self-grant. Vets need independently verified, expiring category-specific qualifications. See EXPERT_REVIEW_SETUP.md.
+
+Email authentication is enabled. Google provider is disabled despite the client flow being wired. Read GOOGLE_AUTH_SETUP.md. Enter the Google client secret only in Supabase settings, and verify real Google login before claiming it works.
+
+## Tests and deployment
+`npm --prefix tests ci` then `node scripts/test.mjs`. Tests parse frontend code, validate asset references and run isolated account/media/navigation/reminder/research/SQL tests. No real credentials needed. The legacy cloud-transfer test was updated to the current save pipeline.
+
+Vercel project feedmecarrot deploys static root via vercel.json. .vercelignore excludes tests, database/function source, docs and archives from hosted static assets. Preserve unrelated GitHub changes, avoid force pushes and verify the production domain's cache version. Frontend, schema migrations and Google provider configuration are separate work items.
+
+## Handoff limits
+Archive excludes local QA auth overrides, preview server, private uploaded media, local database state, credentials, node_modules and .vercel login/project state. Never publish the original local preview directory. Chat history is summarized here, not transferred automatically. Frontend was deployed to production on December 2, 2026 via Vercel CLI after owner login. GitHub was synchronized using owner-authorized GitHub CLI after the connector refused writes. See DEPLOYMENT_STATUS.md for the verified deployment and remaining access/provider setup.

@@ -1,0 +1,28 @@
+/* Compact control text without shrinking touch inputs or clinical evidence. */
+body .field,body .entry-form .field,body .events-filters .field{font-size:12px;font-weight:500;line-height:1.5}
+body[data-carrot-section="stable"] :is(.ws-edit-form,.ws-entry-form,.ws-task-form) label{font-size:12px;line-height:1.5}
+body[data-carrot-section="stable"] :is(.panel h2,.section-title h2,.ws-agenda-head h2){font-size:15px;font-weight:550}
+body[data-carrot-section="stable"] .events-page :is(.discovered-card h3,.event-plan h3){font-size:15px;line-height:1.5}
+body[data-carrot-section="stable"] .events-page .discovered-card>.subtitle{font-size:13px}
+body[data-carrot-section="stable"] :is(.page-heading .subtitle,.panel>.subtitle,.ws-content-heading p){font-size:13px;line-height:1.65}
+body[data-carrot-section="stable"] :is(.stable-plan-details dt,.stable-plan-details dd,.ws-latest p){font-size:13px;line-height:1.65}
+body[data-carrot-section="stable"] :is(.btn,.ws-solid,.ws-add){font-size:13px;font-weight:500}
+body #nav a{font-size:13px}
+body .events-extra>summary,body .events-calendars>summary{font-size:12px}
+body .events-filters .events-extra>summary>span{font-size:12px}
+@media(min-width:641px){
+ body :is(#app,#modal) :is(input,select){font-size:14px;line-height:1.5;padding:9px 11px;min-height:40px}
+ body :is(#app,#modal) textarea{font-size:14px;line-height:1.7}
+ body :is(#app,#modal) input:is([type=checkbox],[type=radio]){min-height:0;padding:0}
+ body #app .events-filters :is(input,select){font-size:13px;min-height:40px;padding:9px 11px}
+ body .events-filter-main>.btn{min-height:40px;padding:9px 14px}
+ body #app .events-filters{padding:18px}
+ body #app .events-filters .field{gap:5px}
+ body #app .ws-search input{font-size:13px}
+ body #app .research textarea,body #app .ex-pre{font-size:16px}
+}
+@media(max-width:640px),(pointer:coarse){
+ body :is(#app,#modal) :is(input,select,textarea){font-size:16px;line-height:1.5;min-height:44px}
+ body :is(#app,#modal) input:is([type=checkbox],[type=radio]){min-height:0}
+ body .events-filter-main>.btn{min-height:44px}
+}

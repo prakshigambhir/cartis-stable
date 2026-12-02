@@ -1,0 +1,9 @@
+body #sidebar .side-bottom{margin-top:auto;padding-top:24px;display:flex;align-items:center}
+.profile-menu-anchor{position:relative;width:44px}
+body #sidebar .profile-menu-toggle{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #ddd8d1;background:#fff;color:var(--ink);border-radius:50%;font-size:14px;font-weight:550;padding:0;cursor:pointer}
+body #sidebar .profile-menu-toggle:hover,body #sidebar .profile-menu-toggle[aria-expanded=true]{background:#eae6df;border-color:#d2cbc1}
+body #sidebar .profile-menu-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.profile-menu-popup{position:absolute;left:0;bottom:calc(100% + 10px);width:168px;padding:6px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 6px 24px #34312e12;z-index:40}
+body #sidebar .profile-menu-popup :is(a,button){display:flex;align-items:center;width:100%;border:0;border-radius:9px;background:transparent;color:var(--ink);padding:10px 12px;min-height:42px;text-align:left;text-decoration:none;font-size:13px;line-height:1.5;cursor:pointer}
+body #sidebar .profile-menu-popup :is(a,button):hover,body #sidebar .profile-menu-popup :is(a,button):focus-visible{background:var(--surface);outline-offset:-2px}
+@media(max-height:520px){body #sidebar .side-bottom{padding-top:12px}.profile-menu-popup{bottom:calc(100% + 6px)}}

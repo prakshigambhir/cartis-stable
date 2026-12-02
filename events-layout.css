@@ -1,0 +1,36 @@
+.events-filters{padding:20px;border:1px solid var(--line);border-radius:16px;margin-bottom:24px;background:#fff}
+.events-filter-main{display:flex;align-items:flex-end;gap:12px}
+.events-filters .field{display:grid;gap:6px;flex:1;min-width:0;font-size:13px;margin:0}
+.events-filters :is(input,select){width:100%;min-width:0;min-height:44px;border-radius:10px;margin:0}
+.events-filters .events-year{flex:0 0 110px}
+.events-filter-main>.btn{min-height:44px;flex-shrink:0}
+.events-date-range,.events-extra-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.events-extra{margin-top:12px;border:0;padding:0}
+.events-extra>summary{display:flex;align-items:center;gap:8px;list-style:none;min-height:32px;cursor:pointer;font-size:13px;color:var(--muted)}
+.events-extra>summary::-webkit-details-marker,.events-calendars>summary::-webkit-details-marker{display:none}
+.events-extra>summary>span{font-size:12px;opacity:.75}
+.events-extra>summary:after{content:'+';margin-left:auto}
+.events-extra[open]>summary:after{content:'\2212'}
+.events-extra-fields{margin-top:10px}
+#event-filter-error{color:var(--ink);font-size:13px;line-height:1.6;margin:12px 0 0}
+#event-filter-error:empty{display:none}
+body[data-carrot-section="stable"] .events-results-heading{margin:0 0 16px}
+body[data-carrot-section="stable"] .events-results-heading .subtitle{font-size:12px;margin:4px 0 0}
+body[data-carrot-section="stable"] .events-page .event-grid{gap:16px}
+body[data-carrot-section="stable"] .events-page :is(.discovered-card,.event-plan){padding:18px;border-radius:14px}
+body[data-carrot-section="stable"] .events-page .event-mini-date{font-size:12px;margin:0;color:var(--muted)}
+body[data-carrot-section="stable"] .events-page .source-label{font-size:12px;margin-top:10px;color:var(--muted)}
+body[data-carrot-section="stable"] .events-page .discovered-card .card-actions{align-items:center;padding-top:16px;gap:16px}
+body[data-carrot-section="stable"] .events-page .discovered-card .card-actions>.btn{background:var(--surface);border-color:transparent;min-height:36px;font-size:13px}
+body[data-carrot-section="stable"] .events-page .discovered-card .card-actions>.link{min-height:36px;padding:6px 0;border:0;background:none;font-size:13px}
+.events-page .event-grid>.wide,.events-page .more-events{grid-column:1/-1}
+.events-page .more-events{justify-self:center;margin-top:8px}
+.events-calendars{margin-top:24px;border:0;padding:0}
+.events-calendars>summary{list-style:none;cursor:pointer;font-size:13px;color:var(--muted);padding:8px 0}
+.events-calendars>summary:after{content:' +'}
+.events-calendars[open]>summary:after{content:' \2212'}
+.events-calendars>.field-hint{margin:8px 0 16px;font-size:12px}
+.events-calendars .calendar-links{display:flex;gap:12px 20px;flex-wrap:wrap}
+.events-source{font-size:12px;line-height:1.6;color:var(--muted);margin-top:16px}
+@media(max-width:900px){.events-filter-main{flex-wrap:wrap}.events-filter-main>.field{flex-basis:calc(50% - 6px)}.events-filter-main>.events-year{flex:1 1 110px}.events-filter-main>.btn{margin-left:auto}}
+@media(max-width:640px){.events-filters{padding:16px;border-radius:14px;margin-bottom:20px}.events-filter-main{display:grid;grid-template-columns:1fr;width:100%}.events-filter-main>.btn{width:100%;margin:0}.events-date-range,.events-extra-fields{grid-template-columns:1fr}.events-filter-main :is(.field,.events-year){width:100%}body[data-carrot-section="stable"] .events-page :is(.discovered-card,.event-plan){padding:16px}.events-page .tabbar{margin-bottom:20px}}

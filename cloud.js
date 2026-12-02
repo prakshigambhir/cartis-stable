@@ -33,11 +33,11 @@ function clearWorkspaceMemory(){
  document.querySelector('#modal')?.close();if(typeof stopHorseCamera==='function')stopHorseCamera();if(typeof checkinObjectUrls!=='undefined'){for(const url of checkinObjectUrls)URL.revokeObjectURL(url);checkinObjectUrls=[]}if(typeof mediaUrls!=='undefined'){for(const url of mediaUrls)URL.revokeObjectURL(url);mediaUrls=[]}
  if(typeof checkinDB!=='undefined')checkinDB=null;if(typeof videoDB!=='undefined')videoDB=null;
  if(typeof scanDraft!=='undefined')scanDraft=null;
- if(typeof catalogue!=='undefined')catalogue=null;
+ if(typeof catalogue!=='undefined')catalogue=null;if(typeof resetEventTimeline==='function')resetEventTimeline();
  setSyncStatus('Connecting…');
 }
 async function loadAccountWorkspace(user){
- clearWorkspaceMemory();cartisSession={id:user.id,email:user.email,name:user.user_metadata?.name||''};
+ clearWorkspaceMemory();cartisSession={id:user.id,email:user.email,name:user.user_metadata?.name||user.user_metadata?.full_name||''};
  const epoch=workspaceEpoch;
  const client=await accountDataClient(user.id);const {data,error}=await client.from('cartis_workspaces').select('revision,payload').eq('user_id',user.id).maybeSingle();
  if(epoch!==workspaceEpoch)return;
@@ -48,7 +48,7 @@ async function loadAccountWorkspace(user){
  const prefix=portraitExamples.h1.includes('/')?'assets/':'';for(const record of [...db.horses,...db.events,...db.listings])if(/^(assets\/)?horse-(bay|pasture|portrait|sterling)\.jpg$/.test(record.img||''))record.img=prefix+record.img.split('/').pop();
  }
  if(typeof normalizeSaleReferences==='function')normalizeSaleReferences();
- if(typeof discoveryCountry!=='undefined'){discoveryCountry=db.eventLocation?.country||cartisProfile?.country||'United States';discoveryCity=db.eventLocation?.city||'';discoveryType=db.eventLocation?.type||'All'}
+ if(typeof discoveryCountry!=='undefined'){discoveryCountry=db.eventLocation?.country||cartisProfile?.country||'United States';discoveryCity=db.eventLocation?.city||'';discoveryType=db.eventLocation?.type||'All';if(typeof resetEventTimeline==='function')resetEventTimeline(db.eventLocation?.timeline)}
  setSyncStatus('All changes saved');
 }
 function queueWorkspaceSave(){
@@ -57,7 +57,7 @@ function queueWorkspaceSave(){
  clearTimeout(saveTimer);if(!syncBlocked)saveTimer=setTimeout(()=>flushWorkspaceSave().catch(()=>{}),500);
  return true;
 }
-function mediaReferences(records){const refs=[];for(const log of records.logs)if(log.photoId)refs.push({kind:'photo',id:log.photoId});for(const listing of records.listings)for(const media of listing.media||[])if(media.blobId)refs.push({kind:'video',id:media.blobId});return [...new Map(refs.map(ref=>[ref.kind+'/'+ref.id,ref])).values()]}
+function mediaReferences(records){const refs=[];for(const log of records.logs)if(log.photoId)refs.push({kind:'photo',id:log.photoId});for(const listing of [...(records.listings||[]),...(records.horses||[])])for(const media of listing.media||[])if(media.blobId)refs.push({kind:'video',id:media.blobId});return [...new Map(refs.map(ref=>[ref.kind+'/'+ref.id,ref])).values()]}
 async function readMediaBlob(kind,id){const database=kind==='photo'?await openCheckinDB():await openVideoDB();return new Promise((resolve,reject)=>{const r=database.transaction(kind==='photo'?'photos':'files').objectStore(kind==='photo'?'photos':'files').get(id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 async function flushWorkspaceSave(){
  clearTimeout(saveTimer);saveTimer=null;

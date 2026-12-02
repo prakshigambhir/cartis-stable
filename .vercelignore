@@ -1,0 +1,13 @@
+tests/
+database/
+supabase/
+scripts/
+*.md
+*.zip
+.git/
+node_modules/
+planned/
+
+.env
+.env.*
+.vercel/

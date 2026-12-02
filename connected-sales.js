@@ -9,7 +9,7 @@ function saleDisplayRecord(l){const h=saleHorse(l);return h?{...l,name:h.name,br
 function linkedSale(hid){return db.listings.find(l=>!l.sample&&l.sourceHorseId===hid)}
 function saleHorse(l){return db.horses.find(h=>h.id===l.sourceHorseId)}
 function setHorseExperience(id,mode){horseExperience={id,mode};render()}
-function experienceToggle(id){return `<div class="experience-toggle" role="group" aria-label="Horse profile experience"><button class="${horseExperience.mode==='private'?'selected':''}" aria-pressed="${horseExperience.mode==='private'}" onclick="setHorseExperience('${id}','private')">Private</button><button class="${horseExperience.mode==='sales'?'selected':''}" aria-pressed="${horseExperience.mode==='sales'}" onclick="setHorseExperience('${id}','sales')">Sales & Auction</button></div>`}
+function experienceToggle(id){return horseExperience.mode==='sales'?`<button class="btn" onclick="setHorseExperience('${id}','private')">Open private horse record</button>`:''}
 const originalPrivateProfile=profile;
 profile=function(id){
  if(!db.horses.some(h=>h.id===id))return originalPrivateProfile(id);
@@ -90,13 +90,13 @@ function horseSalesExperience(id){
  </div><div class="sale-form-actions"><button class="btn primary" type="submit">Save private draft</button><button class="btn" type="button" onclick="previewConnectedDraft('${l.id}')">Preview buyer page</button></div><p id="sale-save-message" class="subtitle" role="status"></p>
  <div class="section-title section-gap"><h2>Photos & videos</h2></div><p class="subtitle">Media stays private until selected in the sharing checklist. Save draft changes before opening media tools.</p><a class="btn spaced" href="#listing/${l.id}">Manage listing media</a>
  ${p?.audit?.length?`<details class="publication-history"><summary>Publication history</summary>${p.audit.map(a=>`<p class="subtitle">${esc(a.action)} · revision ${a.revision} · ${esc(new Date(a.created_at).toLocaleString())}</p>`).join('')}</details>`:''}
- </section><section class="sharing-panel"><h2>Choose what to share</h2><p class="subtitle">Everything below is private unless you select it. Whole selected text records will be visible; review them for personal details.</p>
+ </section><section class="sharing-panel"><details class="quiet-sharing"><summary>Choose evidence to share</summary><p class="subtitle">Everything below is private unless you select it. Whole selected text records will be visible; review them for personal details.</p>
  <fieldset><legend>Pedigree, history & health</legend>${sharingFields.map(([k,label])=>selectedBox('fields',k,label,h[k]?String(h[k]).slice(0,180):'Not recorded',s)).join('')}</fieldset>
  <fieldset><legend>Approved photos & videos</legend>${media.length?media.map(m=>selectedBox('media',m.id,m.label||'Horse media',m.kind==='video'?'Video':'Photo',s)).join(''):'<p class="subtitle">No media yet. Use the existing private photo or listing media tools.</p>'}</fieldset>
  <fieldset><legend>Observations</legend>${db.logs.filter(x=>x.horse===id).map(x=>selectedBox('logs',x.id,x.date+' · '+x.type,x.notes?.slice(0,160),s)).join('')||'<p class="subtitle">No observations recorded.</p>'}</fieldset>
  <fieldset><legend>Care records</legend>${db.tasks.filter(x=>x.horse===id).map(x=>selectedBox('tasks',x.id,x.title,x.date+' · '+(x.done?'Marked complete':'Planned'),s)).join('')||'<p class="subtitle">No care records recorded.</p>'}</fieldset>
- <p class="field-hint">No veterinary verification is available. Owner-entered records remain labelled as such.</p>
- <button class="btn primary" type="button" ${!p?.gatewayReady||publicationLoading.has(l.id)?'disabled':''} onclick="confirmPublish('${l.id}')">${p?.state==='published'?'Review & publish update':'Review & publish'}</button>
+ </details><p class="field-hint">No veterinary verification is available. Owner-entered records remain labelled as such.</p>
+ ${p?.gatewayReady?`<button class="btn primary" type="button" ${publicationLoading.has(l.id)?'disabled':''} onclick="confirmPublish('${l.id}')">${p?.state==='published'?'Review & publish update':'Review & publish'}</button>`:'<p class="field-hint" role="status">Public sharing is disabled. You can save and preview this draft privately.</p>'}
  </section></div></form>`;
 }
 function readDraftForm(l){
@@ -175,14 +175,14 @@ async function loadPublicSale(id,request){
 // Existing catalogue stays owner-only. Resolve identity from the horse rather than copied fields.
 const originalMarketplace=marketplace;
 marketplace=function(){
- return originalMarketplace().replace('Find a horse or manage your listings.','Manage your private drafts and published presentations.').replace(/<div class="note">This catalogue[\s\S]*?<\/div>/,'<div class="note">Your private sale workspace. Open a linked horse profile to select buyer material and publish a shareable presentation. Bidding and payments are not connected.</div>');
+ return originalMarketplace().replace('Find a horse or manage your listings.','Manage your private drafts and published presentations.').replace(/<div class="note">This catalogue[\s\S]*?<\/div>/,'<div class="note">Your private sale workspace. Open a linked horse profile to select buyer material and preview a presentation. Public sharing requires service activation. Bidding and payments are not connected.</div>');
 };
 const originalListingDetail=listingDetail;
 listingDetail=function(id){
  const l=db.listings.find(x=>x.id===id);if(!l||l.sample)return originalListingDetail(id);
  const h=saleHorse(l);
  const banner=h?`<div class="publication-notice"><p class="subtitle">Listing media is private until approved in the linked horse profile.</p><button class="btn" onclick="horseExperience={id:'${h.id}',mode:'sales'};location.hash='horse/${h.id}';render()">Sharing & publication</button></div>`:`<div class="publication-notice"><p class="subtitle">Legacy draft · private. Link it to a horse before publishing.</p><button class="btn" onclick="linkLegacyListing('${id}')">Link horse profile</button></div>`;
- return banner+originalListingDetail(id);
+ return banner+originalListingDetail(id).replace(/<button class="btn primary" onclick="prepareAuction\(null,'[^']+'\)">Edit listing<\/button>/,'');
 };
 const originalDownloadSale=downloadSale;
 downloadSale=function(id){const l=db.listings.find(x=>x.id===id);if(!saleHorse(l))return toast('Link this draft to a horse before exporting a buyer presentation.');download(draftPresentation(l),'carrot-approved-sale-'+id+'.json')};

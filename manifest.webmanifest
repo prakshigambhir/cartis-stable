@@ -6,8 +6,8 @@
   "start_url": "./#overview",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#faf8f3",
-  "theme_color": "#6a4d37",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "cartis-192.png",

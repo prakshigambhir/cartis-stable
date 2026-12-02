@@ -1,0 +1,119 @@
+begin;
+-- Reserve reviewers immediately, but keep evidence locked until the independent privacy check.
+create or replace function public.carrot_research_dispatch(cid uuid) returns void language plpgsql security definer set search_path='' as $$
+declare c public.carrot_research_cases;stage integer;who uuid;
+begin
+ select * into c from public.carrot_research_cases where id=cid for update;
+ if c.status not in ('privacy_check','awaiting_vet','awaiting_second') or not c.consent_review then return;end if;
+ stage:=case when c.status='awaiting_second' then 2 else 1 end;
+ -- Reserve an existing qualified account before privacy preparation; this grants no evidence access.
+ select r.reviewer_id into who from public.carrot_research_reviews r join public.carrot_experts e on e.user_id=r.reviewer_id
+ where r.case_id=cid and r.round=stage and r.status='assigned' and public.carrot_expert_qualified(e.user_id,c.category)
+ and (stage=2 or e.requested_role='Veterinarian') and e.user_id<>c.owner_id and e.user_id is distinct from c.privacy_checked_by
+ and not exists(select 1 from public.carrot_expert_admins ad where ad.user_id=e.user_id);
+ if who is not null then
+  if c.status<>'privacy_check' then update public.carrot_research_cases set status=case when stage=1 then 'vet_review' else 'second_review' end,updated_at=now() where id=cid;end if;
+  return;
+ end if;
+ update public.carrot_research_reviews set status='revoked' where case_id=cid and round=stage and status='assigned';
+ select e.user_id into who from public.carrot_experts e
+ where public.carrot_expert_qualified(e.user_id,c.category) and (stage=2 or e.requested_role='Veterinarian')
+ and e.user_id<>c.owner_id and e.user_id is distinct from c.privacy_checked_by and not exists(select 1 from public.carrot_expert_admins admins where admins.user_id=e.user_id)
+ and not exists(select 1 from public.carrot_research_reviews r where r.case_id=cid and r.reviewer_id=e.user_id)
+ order by (select count(*) from public.carrot_research_reviews q where q.reviewer_id=e.user_id and q.status='assigned'),e.created_at,e.user_id limit 1;
+ if who is null then return;end if;
+ insert into public.carrot_research_reviews(case_id,round,reviewer_id) values(cid,stage,who);
+ if c.status<>'privacy_check' then update public.carrot_research_cases set status=case when stage=1 then 'vet_review' else 'second_review' end,updated_at=now() where id=cid;end if;
+ insert into public.carrot_expert_audit(actor,case_id,action,details) values(coalesce(auth.uid(),c.owner_id),cid,'research_reviewer_assigned',jsonb_build_object('round',stage,'reviewer',who));
+end $$;
+create or replace function public.carrot_research(action text,payload jsonb default '{}') returns jsonb language plpgsql security definer set search_path='' as $$
+declare u uuid:=auth.uid();adm boolean;cid uuid;c public.carrot_research_cases;r public.carrot_research_reviews;a public.carrot_research_assets;item jsonb;shape jsonb;stage integer;mime text;asset_kind text;object_path text;asset_id uuid;who uuid;
+begin
+ if u is null then raise exception 'Sign in first';end if;adm:=public.carrot_expert_admin();
+ if action='session' then return public.carrot_expert('session')||jsonb_build_object('workflowVersion',3,'videoReview',true);
+ elsif action='my_cases' then return coalesce((select jsonb_agg(jsonb_build_object('id',id,'title',title,'status',status,'category',category,'createdAt',created_at) order by created_at desc) from public.carrot_research_cases where owner_id=u),'[]');
+ elsif action='review_queue' then
+  if exists(select 1 from public.carrot_experts where user_id=u and status='verified' and expires_at>now()) then
+   for cid in select id from public.carrot_research_cases where status in ('privacy_check','awaiting_vet','awaiting_second') and consent_review order by created_at,id loop perform public.carrot_research_dispatch(cid);end loop;
+  end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('caseId',case_ref.id,'round',rr.round,'ready',case_ref.privacy_checked_at is not null,'status',rr.status,'category',case_ref.category,'createdAt',rr.created_at) order by rr.created_at desc) from public.carrot_research_reviews rr join public.carrot_research_cases case_ref on case_ref.id=rr.case_id join public.carrot_experts e on e.user_id=u where rr.reviewer_id=u and rr.status in ('assigned','submitted') and case_ref.status<>'cancelled' and case_ref.consent_review and public.carrot_expert_qualified(u,case_ref.category) and (rr.round=2 or e.requested_role='Veterinarian')),'[]');
+ elsif action='admin_list' then
+  if not adm then raise exception 'Administrator access required';end if;
+  return public.carrot_expert('admin_list')||jsonb_build_object('cases',(select coalesce(jsonb_agg(jsonb_build_object('id',id,'title',title,'status',status,'category',category,'createdAt',created_at) order by created_at desc),'[]') from public.carrot_research_cases where status<>'draft'));
+ elsif action='create_case' then
+  if payload->>'permissionAttested' is distinct from 'true' then raise exception 'Permission to share with two assigned reviewers is required';end if;
+  if coalesce(length(trim(payload->>'title')),0) not between 1 and 160 or coalesce(length(trim(payload->>'description')),0) not between 1 and 6000 then raise exception 'Add a case description';end if;
+  insert into public.carrot_research_cases(owner_id,title,description,category,region,consent_evaluation,consent_training)
+  values(u,trim(payload->>'title'),trim(payload->>'description'),payload->>'category',coalesce(nullif(payload->>'region',''),'Whole horse'),coalesce((payload->>'evaluation')::boolean,false),coalesce((payload->>'training')::boolean,false)) returning id into cid;
+  insert into public.carrot_expert_audit(actor,case_id,action,details) values(u,cid,'research_case_created',jsonb_build_object('consentBasis','uploader_attestation','consentVersion','case-review-v2'));return jsonb_build_object('id',cid);
+ end if;
+ cid:=(payload->>'caseId')::uuid;select * into c from public.carrot_research_cases where id=cid for update;if not found then raise exception 'Case unavailable';end if;
+ if action='update_draft' then
+  if c.owner_id<>u or c.status<>'draft' then raise exception 'This case has already been sent. Return to My cases to view it.';end if;
+  if coalesce(length(trim(payload->>'title')),0) not between 1 and 160 or coalesce(length(trim(payload->>'description')),0) not between 1 and 6000 then raise exception 'Add a case description';end if;
+  update public.carrot_research_cases set title=trim(payload->>'title'),description=trim(payload->>'description'),category=payload->>'category',region=coalesce(nullif(payload->>'region',''),'Whole horse'),consent_evaluation=coalesce((payload->>'evaluation')::boolean,false),consent_training=coalesce((payload->>'training')::boolean,false),updated_at=now() where id=cid;
+ elsif action='reserve_asset' then
+  asset_kind:=payload->>'kind';mime:=payload->>'mime';
+  if not ((asset_kind='source' and c.owner_id=u and c.status='draft') or (asset_kind='review' and adm and c.status='privacy_check')) then raise exception 'Upload not permitted';end if;
+  if mime not in ('image/jpeg','image/png','image/webp','video/mp4','video/webm') then raise exception 'Unsupported media type';end if;
+  if asset_kind='review' then
+   select * into a from public.carrot_research_assets where case_id=cid and kind='source';
+   if (a.mime like 'video/%') is distinct from (mime like 'video/%') then raise exception 'Review copy must match the source media type';end if;
+  end if;
+  asset_id:=gen_random_uuid();object_path:=cid::text||'/'||asset_id::text||case mime when 'image/jpeg' then '.jpg' when 'image/png' then '.png' when 'image/webp' then '.webp' when 'video/mp4' then '.mp4' else '.webm' end;
+  insert into public.carrot_research_assets(id,case_id,kind,path,mime,creator,width,height,duration,bytes,sha256) values(asset_id,cid,asset_kind,object_path,mime,u,(payload->>'width')::integer,(payload->>'height')::integer,coalesce((payload->>'duration')::numeric,0),(payload->>'bytes')::integer,payload->>'sha256');return jsonb_build_object('path',object_path,'id',asset_id);
+ elsif action='submit_case' then
+  if c.owner_id<>u or c.status<>'draft' then raise exception 'Submission not permitted';end if;
+  if not exists(select 1 from public.carrot_research_assets ar join storage.objects o on o.bucket_id='carrot-research-private' and o.name=ar.path where ar.case_id=cid and ar.kind='source') then raise exception 'Upload the private photo or video first';end if;
+  update public.carrot_research_cases set status='privacy_check',updated_at=now() where id=cid;
+  perform public.carrot_research_dispatch(cid);
+ elsif action in ('owner_case','admin_case') then
+  if c.owner_id<>u and not adm then raise exception 'Case unavailable';end if;
+  return jsonb_build_object('case',to_jsonb(c),'reviewAssigned',exists(select 1 from public.carrot_research_reviews rr where rr.case_id=cid and rr.status='assigned'),'assets',(select coalesce(jsonb_agg(to_jsonb(ar)),'[]') from public.carrot_research_assets ar where ar.case_id=cid),'reviews',(select coalesce(jsonb_agg(to_jsonb(rr)-'reviewer_id' order by rr.round),'[]') from public.carrot_research_reviews rr where rr.case_id=cid and rr.status='submitted'));
+ elsif action='approve_privacy' then
+  if not adm or c.status<>'privacy_check' or payload->>'privacyConfirmed' is distinct from 'true' then raise exception 'Administrator privacy check required';end if;
+  if coalesce(length(trim(payload->>'reviewDescription')),0) not between 1 and 6000 then raise exception 'Write an anonymous case description';end if;
+  select * into a from public.carrot_research_assets where case_id=cid and kind='review';
+  if not found or not exists(select 1 from storage.objects where bucket_id='carrot-research-private' and name=a.path) then raise exception 'Upload a checked review copy first';end if;
+  if a.mime like 'video/%' and payload->>'videoSanitized' is distinct from 'true' then raise exception 'Confirm the separate video has no audio, metadata or identifying content';end if;
+  update public.carrot_research_cases set review_description=trim(payload->>'reviewDescription'),privacy_checked_by=u,privacy_checked_at=now(),status='awaiting_vet',updated_at=now() where id=cid;
+  perform public.carrot_research_dispatch(cid);
+ elsif action='dispatch' then
+  if not adm then raise exception 'Administrator access required';end if;perform public.carrot_research_dispatch(cid);
+ elsif action='reassign' then
+  if not adm or c.status not in ('vet_review','second_review') then raise exception 'Reassignment unavailable';end if;
+  update public.carrot_research_reviews set status='revoked' where case_id=cid and status='assigned';
+  update public.carrot_research_cases set status=case when c.status='vet_review' then 'awaiting_vet' else 'awaiting_second' end where id=cid;perform public.carrot_research_dispatch(cid);
+ elsif action in ('review_case','submit_review') then
+  select * into r from public.carrot_research_reviews where case_id=cid and reviewer_id=u and status in ('assigned','submitted') for update;
+  if not found or c.status='cancelled' or not c.consent_review or not public.carrot_expert_qualified(u,c.category) or (r.round=1 and not exists(select 1 from public.carrot_experts where user_id=u and requested_role='Veterinarian')) then raise exception 'Review unavailable';end if;
+  if c.privacy_checked_at is null or c.status='privacy_check' then raise exception 'Anonymous evidence is still being prepared';end if;
+  select * into a from public.carrot_research_assets where case_id=cid and kind='review';
+  if not found then raise exception 'Checked review media unavailable';end if;
+  if action='submit_review' then
+   if r.status<>'assigned' then raise exception 'Review already submitted';end if;
+   if coalesce(length(trim(payload->>'label')),0) not between 1 and 160 or coalesce(length(trim(payload->>'notes')),0) not between 1 and 6000 then raise exception 'Complete your input';end if;
+   if a.mime like 'image/%' then
+    if not public.carrot_valid_shapes(payload->'evidence') then raise exception 'Mark at least one evidence region';end if;
+   else
+    if jsonb_typeof(payload->'evidence') is distinct from 'array' or jsonb_array_length(payload->'evidence') not between 1 and 50 then raise exception 'Mark a relevant video time';end if;
+    for shape in select * from jsonb_array_elements(payload->'evidence') loop
+     if shape->>'type' is distinct from 'frame' or jsonb_typeof(shape->'time') is distinct from 'number' or (shape->>'time')::numeric<0 or (shape->>'time')::numeric>a.duration then raise exception 'Invalid video evidence time';end if;
+    end loop;
+   end if;
+   update public.carrot_research_reviews set label=trim(payload->>'label'),notes=trim(payload->>'notes'),evidence=payload->'evidence',status='submitted',submitted_at=now(),role_at_submission=(select requested_role from public.carrot_experts where user_id=u),verified_at_submission=(select verified_at from public.carrot_experts where user_id=u) where id=r.id;
+   update public.carrot_research_cases set status=case when r.round=1 then 'awaiting_second' else 'complete' end,updated_at=now() where id=cid;
+   if r.round=1 then perform public.carrot_research_dispatch(cid);end if;
+  else
+   return jsonb_build_object('caseId',cid,'round',r.round,'category',c.category,'region',c.region,'description',c.review_description,'status',r.status,'asset',jsonb_build_object('path',a.path,'mime',a.mime,'width',a.width,'height',a.height,'duration',a.duration,'sha256',a.sha256),'myReview',case when r.status='submitted' then jsonb_build_object('label',r.label,'notes',r.notes,'evidence',r.evidence) else null end);
+  end if;
+ elsif action='cancel' then
+  if c.owner_id<>u and not adm then raise exception 'Not permitted';end if;
+  update public.carrot_research_cases set status='cancelled',consent_review=false,consent_evaluation=false,consent_training=false,updated_at=now() where id=cid;
+  update public.carrot_research_reviews set status='revoked' where case_id=cid and status='assigned';
+ else raise exception 'Unknown action';end if;
+ insert into public.carrot_expert_audit(actor,case_id,action,details) values(u,cid,'research_'||action,jsonb_build_object('aiExposure','not_exposed','independentRounds',true));return jsonb_build_object('ok',true);
+end $$;
+
+do $$declare pending uuid;begin for pending in select id from public.carrot_research_cases where status in ('privacy_check','awaiting_vet','awaiting_second') and consent_review order by created_at,id loop perform public.carrot_research_dispatch(pending);end loop;end $$;
+commit;

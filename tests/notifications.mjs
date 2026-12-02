@@ -1,6 +1,6 @@
 import vm from 'node:vm';import fs from 'node:fs';import assert from 'node:assert/strict';
 const ctx=vm.createContext({Intl,Date,console,Number,document:{querySelector:()=>null,body:{classList:{contains:()=>false}}},location:{hash:'#overview'},cartisSession:{id:'A'},workspaceReady:true,db:{horses:[{id:'h',name:'Hazel'}],tasks:[],events:[]},horse:()=>({name:'Hazel'}),date:v=>v,esc:v=>String(v??'').replaceAll('<','&lt;'),addTask(){},render(){},clearWorkspaceMemory(){ctx.db.tasks=[];ctx.db.events=[]},closeModal(){},eventDetail(){},setInterval(){}});
-const p=new URL('../dist/notifications.js',import.meta.url);vm.runInContext(fs.readFileSync(fs.existsSync(p)?p:new URL('../notifications.js',import.meta.url),'utf8'),ctx);
+const p=new URL('../notifications.js',import.meta.url);vm.runInContext(fs.readFileSync(fs.existsSync(p)?p:new URL('../notifications.js',import.meta.url),'utf8'),ctx);
 const run=s=>vm.runInContext(s,ctx);
 assert.equal(run("ncEpoch('2026-11-12','09:00','America/Los_Angeles')"),Date.parse('2026-11-12T17:00:00Z'));
 assert.equal(run("ncEpoch('2026-11-12','09:00','Asia/Kolkata')"),Date.parse('2026-11-12T03:30:00Z'));

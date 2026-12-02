@@ -1,0 +1,9 @@
+// Regression coverage for the current owner-scoped snapshot/media save pipeline.
+import vm from 'node:vm';import fs from 'node:fs';import assert from 'node:assert/strict';
+let uploads=0,rpcs=0;
+const ctx=vm.createContext({console,URL,Blob,setTimeout,clearTimeout,structuredClone,window:{CARTIS_CLOUD:{url:'',publishableKey:''},addEventListener(){}},document:{querySelector:()=>null},db:{horses:[{id:'horse'}],tasks:[],logs:[],events:[],listings:[]},cartisSession:{id:'owner'},cartisProfile:{complete:true},workspaceReady:true,uid:()=> 'media',render(){},toast(){}});
+vm.runInContext(fs.readFileSync(new URL('../cloud.js',import.meta.url),'utf8'),ctx);const run=s=>vm.runInContext(s,ctx);assert.throws(()=>run('getCarrotClient()'),/Account service/);assert.throws(()=>run("validateWorkspace({format:'bad'})"),/could not be read/);
+assert.equal(run("mediaReferences({logs:[{photoId:'p'},{photoId:'p'}],horses:[{media:[{blobId:'v'}]}],listings:[{media:[{blobId:'v'}]}]}).length"),2);
+ctx.fakeClient={rpc:async()=>{rpcs++;return {error:{message:'Cloud copy changed'}}},storage:{from:()=>({upload:async()=>{uploads++;return {}}})}};run("accountDataClient=async()=>fakeClient;setSyncStatus=()=>{};workspaceRevision=1;queueWorkspaceSave()");await assert.rejects(run('flushWorkspaceSave()'),e=>/Cloud copy changed/.test(e.message));assert.equal(run('syncBlocked'),true);assert.equal(ctx.db.horses[0].id,'horse');const before=rpcs;
+run("syncBlocked=false;db.logs=[{photoId:'missing'}];readMediaBlob=async()=>null;queueWorkspaceSave()");await assert.rejects(run('flushWorkspaceSave()'),/could not be found/);assert.equal(uploads,0);assert.equal(rpcs,before,'A missing private media file must prevent snapshot writes');run('clearTimeout(saveTimer)');
+console.log('Passed: unconfigured service guard, invalid snapshot rejection, photo/horse-video deduplication, stale revision protection and missing-media write prevention.');
