@@ -15,3 +15,12 @@ let releaseThumbnail,mediaReads=0;ctx.rsRPC=()=>new Promise(resolve=>{releaseThu
 run("exState.detail=null;exState.tab='cases';cartisProfile.role='Veterinarian'");const cleanCases=run('exPage()');assert(!cleanCases.includes('Reviewer settings'));assert(!cleanCases.includes('Privacy & review process'));run("exState.tab='queue'");assert.match(run('exPage()'),/Reviewer settings/);console.log('Passed: My cases excludes reviewer settings and privacy disclosure for every role.');
 
 run("exState.tab='queue';exState.queue=[{caseId:'reserved',round:1,ready:false,status:'assigned'}]");const pendingQueue=run('rsList()');assert.match(pendingQueue,/Assigned · anonymous copy pending/);assert.match(pendingQueue,/disabled onclick=""/);assert(!pendingQueue.includes("rsOpen(this.dataset.case,'review')"));console.log('Passed: reserved cases are visible but cannot open unchecked evidence.');
+
+vm.runInContext(fs.readFileSync(new URL('../case-deletion.js',import.meta.url),'utf8'),ctx);
+run("cartisSession={id:'creator'};exState.detail={kind:'owner',data:{case:{id:'mine',owner_id:'creator',title:'My case',description:'Context',status:'complete'},reviews:[]}};rsLegacy=false");
+assert.match(run('exDetail()'),/Delete case/,'Creator can delete a completed case');
+run("cartisSession={id:'not-creator'}");assert(!run('exDetail()').includes('Delete case'),'Other users do not receive the delete action');
+run("cartisSession={id:'creator'};exState.detail={kind:'review',data:{caseId:'opaque',round:1,description:'Anonymous',status:'assigned'}}");assert(!run('exDetail()').includes('Delete case'),'Reviewer must not receive delete');
+run("rsConfirmDelete('mine')");assert.match(modal,/Recently deleted/);assert.match(modal,/Keep case/);assert.match(modal,/will not restart reviews/);
+run("exState.deletedCases=[{id:'gone',title:'<private title>',legacy:false}];exState.tab='cases'");const trash=run('rsDeletedList()');assert.match(trash,/Recently deleted/);assert.match(trash,/Restore/);assert(!trash.includes('<private title>'),'Trash titles are escaped');
+console.log('Passed deletion UI: creator-only action, reviewer exclusion, explicit confirmation and recoverable trash.');

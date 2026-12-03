@@ -9,6 +9,7 @@ Plain HTML/CSS and classic JavaScript; hash routes; no React/bundler/build. Keep
 - cloud.js: Supabase Auth, owner-pinned API clients, revision-safe cartis_workspaces snapshots and private cartis-private media.
 - workspace.js and notifications.js: horse workspace, daily logs/plans, reminders and time slots.
 - sections.js/navigation.js: Stable, Research center, Auction and contextual Back within sections.
+- case-deletion.js: creator-only recoverable deletion for research and legacy cases, private Recently deleted list and closed-case restore. Backend migration 20261203_case_deletion.sql is installed live; it guards RPC/media access and disables consent/reviews on deletion. Never restart review on restore or claim permanent erasure.
 - photo-markup.js/photo-markup.css: optional uploader arrows, lines, circles and numbered pins on new case photos. Normalized pointer coordinates, undo/reset/original preview. Marked JPEG copies carry an uploader attribution strip and remain private; original device files are unchanged. No structured clinical labels or reviewer evidence are generated. No backend migration.
 - experts.js/research.js: owner case intake, private anonymous-copy preparation, qualified vet reservation, independent second reviewer. Profile roles do not confer qualification or administrator permissions.
 - horse-upload.js: optional photos/videos on Add/Edit horse, previews/removal, portrait choice, private gallery. Compressed photos stay in snapshots; video IDs resolve through owner-scoped IndexedDB and private cloud media manifests.

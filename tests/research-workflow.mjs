@@ -1,6 +1,6 @@
 import {PGlite} from '@electric-sql/pglite';import fs from 'node:fs';import assert from 'node:assert/strict';
 const db=new PGlite();await db.exec(`create role anon;create role authenticated;create schema auth;create schema storage;create table auth.users(id uuid primary key,email text);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema public,auth,storage to authenticated,anon;grant execute on function auth.uid() to authenticated,anon;create table public.cartis_workspaces(user_id uuid primary key,payload jsonb);create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);create table storage.objects(id uuid default gen_random_uuid(),bucket_id text,name text);alter table storage.objects enable row level security;grant select,insert on storage.objects to authenticated;`);
-for(const migration of ['20261120_expert_review.sql','20261201_research_case_workflow.sql','20261201_research_assignment_reservations.sql'])await db.exec(fs.readFileSync(new URL('../database/migrations/'+migration,import.meta.url),'utf8'));
+for(const migration of ['20261120_expert_review.sql','20261201_research_case_workflow.sql','20261201_research_assignment_reservations.sql','20261203_case_deletion.sql'])await db.exec(fs.readFileSync(new URL('../database/migrations/'+migration,import.meta.url),'utf8'));
 const ids=Object.fromEntries(['admin','owner','vet','second','outsider'].map((name,i)=>[name,`${i+1}`.repeat(8)+'-'+`${i+1}`.repeat(4)+'-4'+`${i+1}`.repeat(3)+'-8'+`${i+1}`.repeat(3)+'-'+`${i+1}`.repeat(12)]));
 for(const [name,id]of Object.entries(ids))await db.query('insert into auth.users values($1,$2)',[id,name+'@example.invalid']);await db.query('insert into public.carrot_expert_admins(user_id) values($1)',[ids.admin]);
 async function user(name,role='authenticated'){await db.exec('reset role');await db.query("select set_config('request.jwt.claim.sub',$1,false)",[ids[name]||'']);await db.exec('set role '+role)}
@@ -37,4 +37,24 @@ await user('owner');const waitingId=(await rpc('create_case',{...payload,title:'
 await user('outsider');assert.deepEqual(await rpc('review_queue'),[]);await user('vet');assert(!(await rpc('review_queue')).some(x=>x.caseId===waitingId));
 await db.exec('reset role');await db.query("update public.carrot_experts set status='verified' where user_id=$1",[ids.vet]);await user('vet');assert((await rpc('review_queue')).some(x=>x.caseId===waitingId&&!x.ready));
 console.log('Passed reservation regression: existing qualified accounts, pending access denied, cancellation, no unverified reviewer access and login reconciliation.');
+// Creator-only trash, including completed and legacy cases. No admin shortcut.
+await user('vet');await no(()=>rpcTrash('delete_case',{caseId:waitingId}),/Only the creator/);
+await user('admin');await no(()=>rpcTrash('delete_case',{caseId:waitingId}),/Only the creator/);
+await user(null,'anon');await no(()=>rpcTrash('deleted_cases'),/permission denied/);
+await user('owner');await rpcTrash('delete_case',{caseId:waitingId});
+assert(!(await rpc('my_cases')).some(x=>x.id===waitingId));
+assert((await rpcTrash('deleted_cases')).some(x=>x.id===waitingId));
+await no(()=>rpc('owner_case',{caseId:waitingId}),/unavailable/);
+await no(()=>rpc('update_draft',{caseId:waitingId,...payload}),/unavailable/);
+await user('vet');assert(!(await rpc('review_queue')).some(x=>x.caseId===waitingId));await no(()=>rpc('review_case',{caseId:waitingId}),/unavailable/);assert.deepEqual(await rpcTrash('deleted_cases'),[]);
+await user('admin');assert(!(await rpc('admin_list')).cases.some(x=>x.id===waitingId));await no(()=>rpc('admin_case',{caseId:waitingId}),/unavailable/);
+await user('owner');await rpcTrash('delete_case',{caseId:cid});assert.equal((await db.query('select name from storage.objects where name=$1',[source.path])).rows.length,0,'Even the creator cannot read deleted media');
+await rpcTrash('restore_case',{caseId:cid});const restored=await rpc('owner_case',{caseId:cid});assert.equal(restored.case.status,'cancelled');assert.equal(restored.case.consent_review,false);assert.equal(restored.reviews.length,2,'Restoration retains completed feedback without restarting review');
+assert.equal((await db.query('select name from storage.objects where name=$1',[source.path])).rows.length,1);
+await user('vet');assert.equal((await db.query('select name from storage.objects where name=$1',[copy.path])).rows.length,0,'Restoring must not restore reviewer evidence access');
+await db.exec('reset role');const oldId=(await db.query("insert into public.carrot_expert_cases(owner_id,private_title,category,region,age_band,sex,first_label,first_notes) values($1,'Legacy trash case','General observation','Whole horse','Unknown','Unknown','QA','QA') returning id",[ids.owner])).rows[0].id;
+await user('owner');await rpcTrash('delete_case',{caseId:oldId,legacy:true});assert(!(await rpc('my_cases',{},true)).some(x=>x.id===oldId));await no(()=>rpc('owner_case',{caseId:oldId},true),/unavailable/);assert((await rpcTrash('deleted_cases')).some(x=>x.id===oldId&&x.legacy));
+await rpcTrash('restore_case',{caseId:oldId,legacy:true});assert.equal((await rpc('owner_case',{caseId:oldId},true)).case.status,'withdrawn');
+console.log('Passed creator-only recoverable deletion: outsider/admin rejection, anonymous denial, case/list/media revocation, closed restoration, retained feedback and legacy cases.');
+async function rpcTrash(action,payload={}){return (await db.query('select public.carrot_case_trash($1,$2::jsonb) as result',[action,JSON.stringify(payload)])).rows[0].result}
 console.log('Passed research SQL: unverified-owner intake; private source access; vetted first reviewer; independent second assignment; anonymous context; image/video evidence validation; consent; no AI; duplicate protection; cancellation revocation.');await db.close();

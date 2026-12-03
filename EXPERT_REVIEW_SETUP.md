@@ -33,3 +33,6 @@ Raw tables have RLS and revoked client access. Authenticated carrot_expert/carro
 ## Verification
 
 Run npm --prefix tests ci and node scripts/test.mjs. Use explicitly designated non-sensitive QA material for end-to-end production checks. Do not fabricate privacy approvals or clinical observations, grant unknown users roles, or delete old QA accounts/records. Google sign-in is a separate provider setup documented in GOOGLE_AUTH_SETUP.md.
+
+## Creator deletion (installed December 3, 2026)
+Migration 20261203_case_deletion.sql adds deleted_at and authenticated carrot_case_trash RPC. Only the creator can delete or restore, including earlier-format cases. Deleted cases are omitted from lists and cannot be opened or read through storage policies, including by administrators. Review consent is disabled and pending assignments are revoked. Private records, original media and completed feedback are retained for recovery, not permanently erased. Recently deleted is visible only to the owner. Restore returns a closed/cancelled case without restoring review or model-use consent. The migration patches existing function bodies in place using checked textual anchors and aborts transactionally if those anchors differ; do not rerun it or replace guarded functions with older versions.
