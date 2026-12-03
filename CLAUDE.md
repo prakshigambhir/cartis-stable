@@ -9,6 +9,7 @@ Plain HTML/CSS and classic JavaScript; hash routes; no React/bundler/build. Keep
 - cloud.js: Supabase Auth, owner-pinned API clients, revision-safe cartis_workspaces snapshots and private cartis-private media.
 - workspace.js and notifications.js: horse workspace, daily logs/plans, reminders and time slots.
 - sections.js/navigation.js: Stable, Research center, Auction and contextual Back within sections.
+- photo-markup.js/photo-markup.css: optional uploader arrows, lines, circles and numbered pins on new case photos. Normalized pointer coordinates, undo/reset/original preview. Marked JPEG copies carry an uploader attribution strip and remain private; original device files are unchanged. No structured clinical labels or reviewer evidence are generated. No backend migration.
 - experts.js/research.js: owner case intake, private anonymous-copy preparation, qualified vet reservation, independent second reviewer. Profile roles do not confer qualification or administrator permissions.
 - horse-upload.js: optional photos/videos on Add/Edit horse, previews/removal, portrait choice, private gallery. Compressed photos stay in snapshots; video IDs resolve through owner-scoped IndexedDB and private cloud media manifests.
 - discovery.js: country/city/discipline and next30/90 days, whole calendar year or custom inclusive date ranges. This is a selected catalogue, not an exhaustive live events feed.
@@ -25,7 +26,7 @@ Public/buyer media remains explicitly disabled. Keep listing-media verify_jwt=tr
 ## Live backend status
 The existing Supabase project feedmecarrot (reference odyzwnxidtxjughigycn) was resumed with owner approval on December 2, 2026. All three research migrations below were applied live in order. The eight function bodies were hash-checked against local sources, nine tables have RLS, all three app media buckets are private, and anonymous research RPC/raw-table access is denied. Four existing workspaces were preserved. Do not rerun the table-creation migrations.
 
-Installed: 20261120_expert_review.sql, 20261201_research_case_workflow.sql, 20261201_research_assignment_reservations.sql. There are currently zero research administrator accounts and zero verified experts. Bootstrap an administrator only from an explicitly authorized existing user UUID; never guess or self-grant. Vets need independently verified, expiring category-specific qualifications. See EXPERT_REVIEW_SETUP.md.
+Installed: 20261120_expert_review.sql, 20261201_research_case_workflow.sql, 20261201_research_assignment_reservations.sql. The owner designated an existing account as Research Center administrator on December 3, 2026; membership was verified in the private database. No experts have been verified yet. Bootstrap any additional administrator only from an explicitly authorized existing user UUID; never guess or self-grant. Vets need independently verified, expiring category-specific qualifications. See EXPERT_REVIEW_SETUP.md.
 
 Email authentication is enabled. Google provider is disabled despite the client flow being wired. Read GOOGLE_AUTH_SETUP.md. Enter the Google client secret only in Supabase settings, and verify real Google login before claiming it works.
 
