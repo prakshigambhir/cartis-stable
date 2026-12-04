@@ -1,17 +1,18 @@
 // Real account access. Browser profile fields never grant database access.
 let cartisProfile=null,cartisSession=null,authReady=false,workspaceReady=false,accountFailure='',authSubscription=null,accountLoad=0;
-function accountBrand(){return '<a class="brand account-brand" href="#login"><span class="brandmark">♞</span>carrot<span class="branddot">.</span></a>'}
+function accountBrand(){return '<a class="brand account-brand" href="#home"><span class="brandmark">♞</span>carrot<span class="branddot">.</span></a>'}
 function authRedirect(){const target=new URL('./',location.href);if(['127.0.0.1','localhost'].includes(target.hostname)&&new URLSearchParams(location.search).get('auth')==='real')target.search='?auth=real';return target.href}
 function accountMessage(message,error=false){const el=$('#account-message');if(el){el.textContent=message;el.classList.toggle('error',error)}}
 function renderAccountRoute(){
  if(typeof publicSaleRoute==='function'&&publicSaleRoute())return true;
- let route=location.hash.slice(1).split('/')[0]||'overview';
+ let route=location.hash.slice(1).split('/')[0]||'home';
+ if(route==='home'&&!cartisSession&&typeof publicHomepage==='function'){document.body.classList.add('entry-mode');document.body.classList.remove('menu-open','workspace-screen');$('#app').innerHTML=publicHomepage();document.title='Carrot · Horse care, all in one place';return true;}
  if(!authReady||(!workspaceReady&&cartisSession)){
   document.body.classList.add('entry-mode');$('#app').innerHTML=`<section class="entry-layout">${accountBrand()}<div class="entry-card"><h1>${accountFailure?'We couldn’t open your stable':'Opening your stable…'}</h1><p class="subtitle" role="status">${esc(accountFailure||'Connecting securely to your account.')}</p>${accountFailure?'<button class="btn primary spaced" onclick="startCarrot()">Try again</button><button class="btn spaced" onclick="signOutDemo()">Sign out</button>':''}</div></section>`;return true;
  }
  if(!cartisSession&&!['login','signup','forgot'].includes(route)){route='login';history.replaceState(null,'','#login')}
  if(cartisSession&&!cartisProfile?.complete&&!['setup','reset'].includes(route)){route='setup';history.replaceState(null,'','#setup')}
- if(cartisSession&&cartisProfile?.complete&&['login','signup'].includes(route)){route=accountLanding();history.replaceState(null,'','#'+route)}
+ if(cartisSession&&cartisProfile?.complete&&['home','login','signup'].includes(route)){route=accountLanding();history.replaceState(null,'','#'+route)}
  if(!cartisSession&&route==='reset'){route='login';history.replaceState(null,'','#login')}
  const entry=['login','signup','forgot','setup','reset'].includes(route);document.body.classList.toggle('entry-mode',entry);
  if(entry){document.body.classList.remove('menu-open');$('#app').innerHTML=route==='setup'?profileSetup(false):route==='reset'?resetPasswordPage():accessPage(route);document.title=(route==='signup'?'Create account':route==='setup'?'Create profile':route==='forgot'?'Reset password':'Sign in')+' · Carrot';bindAccountForm(route);return true}

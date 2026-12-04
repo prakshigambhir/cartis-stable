@@ -1,0 +1,28 @@
+body.entry-mode .carrot-home{max-width:1120px;width:calc(100% - 96px);margin:0 auto;color:var(--ink);font-family:Inter,Arial,sans-serif}
+.carrot-home .home-nav{display:flex;align-items:center;justify-content:space-between;padding:27px 0 34px}
+.carrot-home .home-brand{display:flex;align-items:center;font-size:23px;letter-spacing:-1px;gap:0;text-decoration:none;width:auto;margin:0}
+.carrot-home .home-brand .brandmark{font-size:28px;margin-right:5px}
+.carrot-home .home-login{display:inline-flex;align-items:center;gap:14px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--ink);text-decoration:none;background:white}
+.carrot-home .home-login:hover{background:var(--surface)}
+.carrot-home .home-hero{display:grid;grid-template-columns:1fr .9fr;gap:70px;align-items:center}
+.carrot-home .home-intro{padding:22px 0}
+.carrot-home .home-eyebrow{font-size:12px;color:var(--accent);margin:0 0 22px}
+body .carrot-home h1{font-size:clamp(30px,3.8vw,46px);line-height:1.15;letter-spacing:-1.6px;font-weight:500;margin:0 0 22px}
+.carrot-home .home-description{max-width:385px;font-size:15px;line-height:1.8;color:var(--muted);margin:0 0 28px}
+body .carrot-home .home-signup{display:inline-flex;align-items:center;justify-content:space-between;gap:46px;min-height:46px;padding:10px 20px;background:var(--accent);border:1px solid var(--accent);border-radius:999px;color:#fff;font-size:13px;text-decoration:none;box-sizing:border-box}
+.carrot-home .home-signup:hover{background:#644832}
+.carrot-home .home-audience{max-width:300px;font-size:11px;line-height:1.7;color:var(--muted);margin:17px 0 0}
+.carrot-home .home-photo{position:relative;margin:0;border-radius:24px;overflow:hidden;background:var(--surface)}
+.carrot-home .home-photo img{display:block;width:100%;height:430px;object-fit:cover;object-position:50% 56%}
+.carrot-home .home-photo figcaption{position:absolute;bottom:0;left:0;right:0;padding:32px 22px 20px;background:linear-gradient(transparent,#21180f99);font-size:12px;color:#fff}
+.carrot-home .home-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding:40px 0 35px}
+.carrot-home .home-features article{min-width:0}
+.carrot-home .home-number{display:block;font-size:10px;color:var(--accent);margin:0 0 10px}
+body .carrot-home h2{font-size:14px;font-weight:550;letter-spacing:-.2px;margin:0 0 10px}
+.carrot-home .home-features p{font-size:12px;line-height:1.8;color:var(--muted);max-width:290px;margin:0}
+.carrot-home .home-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0 28px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.carrot-home .home-footer p{margin:0;font-size:11px;line-height:1.7}
+.carrot-home .home-footer>span{font-size:15px;letter-spacing:-.5px;color:var(--ink)}
+.carrot-home a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:900px){body.entry-mode .carrot-home{width:calc(100% - 56px)}.carrot-home .home-hero{gap:35px}.carrot-home .home-photo img{height:390px}.carrot-home .home-features{gap:25px}}
+@media(max-width:640px){body.entry-mode .carrot-home{width:calc(100% - 40px)}.carrot-home .home-nav{padding:18px 0 20px}.carrot-home .home-brand{font-size:22px}.carrot-home .home-login{padding:0 14px;font-size:12px}.carrot-home .home-hero{grid-template-columns:1fr;gap:24px}.carrot-home .home-intro{padding:18px 0 0}.carrot-home .home-eyebrow{margin-bottom:16px}body .carrot-home h1{font-size:34px;letter-spacing:-1px;margin-bottom:17px}.carrot-home .home-description{font-size:14px;margin-bottom:22px;max-width:360px}.carrot-home .home-audience{max-width:100%;margin-top:14px}.carrot-home .home-photo img{height:310px;object-position:50% 51%}.carrot-home .home-photo{border-radius:18px}.carrot-home .home-photo figcaption{font-size:11px;padding:28px 18px 16px}.carrot-home .home-features{grid-template-columns:1fr;gap:25px;padding:30px 0}.carrot-home .home-features article{padding-left:28px;position:relative}.carrot-home .home-number{position:absolute;left:0;top:3px}.carrot-home .home-features p{max-width:100%}.carrot-home .home-footer{align-items:start;gap:18px;padding-top:19px}.carrot-home .home-footer p{max-width:260px}}

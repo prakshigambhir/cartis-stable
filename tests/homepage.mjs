@@ -1,0 +1,15 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const nodes={'#app':{innerHTML:''},'.stable-label':{textContent:''}},classes=new Set();let bound='';
+const ctx=vm.createContext({console,location:{hash:''},history:{replaceState(a,b,hash){ctx.location.hash=hash}},document:{title:'',body:{classList:{add(...xs){xs.forEach(x=>classes.add(x))},remove(...xs){xs.forEach(x=>classes.delete(x))},toggle(x,on){if(on)classes.add(x);else classes.delete(x)}}}},$:s=>nodes[s]||null,esc:s=>String(s??''),countrySelect:()=>'<select></select>'});
+for(const name of ['account.js','home.js'])vm.runInContext(fs.readFileSync(new URL('../'+name,import.meta.url),'utf8'),ctx);
+const run=s=>vm.runInContext(s,ctx);ctx.bindAccountForm=route=>bound=route;ctx.bindProfileForm=()=>{};
+assert.equal(run('renderAccountRoute()'),true);assert.match(nodes['#app'].innerHTML,/Their whole story/);assert.match(nodes['#app'].innerHTML,/href="#login"/);assert.match(nodes['#app'].innerHTML,/href="#signup"/);assert(classes.has('entry-mode'));
+run("accountFailure='Auth temporarily unavailable'");assert.equal(run('renderAccountRoute()'),true);assert.match(nodes['#app'].innerHTML,/Your horses/,'Public introduction must not depend on the authentication service');
+run("authReady=true;accountFailure='';location.hash='#login'");run('renderAccountRoute()');assert.equal(bound,'login');assert.match(nodes['#app'].innerHTML,/access-form/);
+run("location.hash='#signup'");run('renderAccountRoute()');assert.equal(bound,'signup');assert.match(nodes['#app'].innerHTML,/Confirm password/);
+run("location.hash='#horses'");run('renderAccountRoute()');assert.equal(ctx.location.hash,'#login','Homepage must not weaken private route gating');
+run("cartisSession={id:'private-owner'};cartisProfile={complete:true,role:'Ranch owner',stable:'Private stable'};workspaceReady=true;location.hash='#home'");assert.equal(run('renderAccountRoute()'),false);assert.equal(ctx.location.hash,'#overview');assert(!classes.has('entry-mode'));
+run("cartisProfile.role='Veterinarian';location.hash='#home'");run('renderAccountRoute()');assert.equal(ctx.location.hash,'#experts');
+run("cartisProfile.complete=false;location.hash='#home'");run('renderAccountRoute()');assert.equal(ctx.location.hash,'#setup');assert.match(nodes['#app'].innerHTML,/Create your profile/);
+assert.match(run('accountBrand()'),/href="#home"/);
+console.log('Passed public homepage: login/signup routes, offline introduction, private-route protection, role landing, profile setup and return-home link.');

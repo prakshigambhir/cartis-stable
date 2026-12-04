@@ -5,6 +5,7 @@ Latest source: December 2, 2026. Repository: https://github.com/prakshigambhir/c
 ## Architecture
 Plain HTML/CSS and classic JavaScript; hash routes; no React/bundler/build. Keep index.html script order: modules wrap render() and clearWorkspaceMemory(). Root files are the shipping source.
 
+- home.js/home.css: public homepage at / and #home, horse image and concise feature introduction, Log in / Sign up links; logo returns to #home from auth forms. Public introduction works before auth readiness; private routes remain guarded and signed-in users go to their role landing/profile setup.
 - account.js: email/password signup, confirmation, Google OAuth client, profile after authentication, returning-user login. Google users do not need a separate Carrot password.
 - cloud.js: Supabase Auth, owner-pinned API clients, revision-safe cartis_workspaces snapshots and private cartis-private media.
 - workspace.js and notifications.js: horse workspace, daily logs/plans, reminders and time slots.
