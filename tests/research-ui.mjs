@@ -24,3 +24,9 @@ run("cartisSession={id:'creator'};exState.detail={kind:'review',data:{caseId:'op
 run("rsConfirmDelete('mine')");assert.match(modal,/Recently deleted/);assert.match(modal,/Keep case/);assert.match(modal,/will not restart reviews/);
 run("exState.deletedCases=[{id:'gone',title:'<private title>',legacy:false}];exState.tab='cases'");const trash=run('rsDeletedList()');assert.match(trash,/Recently deleted/);assert.match(trash,/Restore/);assert(!trash.includes('<private title>'),'Trash titles are escaped');
 console.log('Passed deletion UI: creator-only action, reviewer exclusion, explicit confirmation and recoverable trash.');
+
+vm.runInContext(fs.readFileSync(new URL('../ai-consent.js',import.meta.url),'utf8'),ctx);
+const aiIntake=run('aiConsentIntake()');assert.match(aiIntake,/optional/);assert(!/<input[^>]*\schecked/.test(aiIntake));assert(!aiIntake.includes('required'));assert.match(aiIntake,/withdraw permission/);assert.match(aiIntake,/may not undo training/);assert.match(aiIntake,/does not make the case public/);
+const expertPermission=run("aiConsentFields('review')");assert.match(expertPermission,/my review notes and marked evidence/);assert(!/<input[^>]*\schecked/.test(expertPermission));
+run("exState.detail={kind:'review',data:{caseId:'c',status:'assigned',round:1,description:'Anonymous'}}");assert.equal(run('aiConsentPanel()'),'','Assigned reviewer has one choice set in the submission form, not a duplicate panel');
+console.log('Passed optional AI permission copy: no preselection or requirement, withdrawal limits, separate reviewer wording and no duplicated form.');
