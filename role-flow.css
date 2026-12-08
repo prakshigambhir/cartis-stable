@@ -25,3 +25,7 @@ body #app .rf-application .rf-status h2{font-size:16px}
 body #app .rf-application .rf-account-active{font-size:12px}
 body #app .rf-application .rf-status-actions button{font-size:13px}
 body #app .rf-application form>button[type=submit]{margin-top:18px}
+body #app .rf-locked-queue{max-width:640px}
+body #app .rf-locked-note{margin:14px 0 16px;font-size:14px;line-height:1.6}
+body #app .rf-locked-row{cursor:default;opacity:.75}
+body #app .rf-locked-queue>.btn{margin-top:16px}
