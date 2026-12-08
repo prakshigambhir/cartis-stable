@@ -13,3 +13,5 @@ ctx.cartisSession={id:'b'};ctx.workspaceEpoch=2;ctx.location.hash='#experts';ctx
 ctx.exState.detail={kind:'owner',data:{case:{id:'direct'}}};run('clearWorkspaceMemory();render()');await run('appBack()');assert.equal(ctx.exState.tab,'cases');assert.equal(ctx.location.hash,'#experts');
 ctx.exState.busy=true;ctx.exState.tab='new';run('render()');await run('appBack()');assert.equal(ctx.exState.tab,'new');
 console.log('Passed contextual Back: case creation/detail, profile return, sales detail, camera, direct links, account isolation and save guard.');
+
+ctx.exState.busy=false;run('clearWorkspaceMemory()');ctx.location.hash='#horses';run('render()');ctx.location.hash='#experts';ctx.exState.tab='cases';ctx.exState.detail=null;run('render()');await run('appBack()');assert.equal(ctx.location.hash,'#horses','Back across section switches must return to the actual prior screen');ctx.location.hash='#account';run('render()');await run('appBack()');assert.equal(ctx.location.hash,'#horses','Profile Back must return to its real source, not a default research destination');console.log('Passed cross-section and profile Back history.');

@@ -1,0 +1,12 @@
+/* Vector wordmark: the only o in feedmecarrot is a horseshoe. */
+body .fc-wordmark{display:inline-flex;align-items:baseline;gap:0;font-family:Inter,Arial,sans-serif;font-size:inherit;letter-spacing:-.8px;line-height:1.2;white-space:nowrap;color:var(--ink)}
+.fc-feedme{font-weight:400;color:var(--muted)}
+.fc-carrot{display:inline-flex;align-items:baseline;font-weight:650}
+.fc-horseshoe{align-self:center;width:.72em;height:.85em;flex:none;color:var(--accent);margin:0 -.035em;transform:translateY(.035em);overflow:visible}
+.fc-nails{fill:var(--brand-hole,#fff)}
+body #sidebar>.brand{display:inline-flex;align-items:center;gap:0;font-size:21px;letter-spacing:0;max-width:100%}
+body #sidebar .fc-wordmark{--brand-hole:var(--surface)}
+body .account-brand{display:flex;align-items:center;justify-content:center;gap:0;font-size:25px}
+body .carrot-home .home-brand{font-size:25px;letter-spacing:0}
+body .carrot-home .home-footer-brand .fc-wordmark{font-size:15px;letter-spacing:-.45px}
+@media(max-width:640px){body .carrot-home .home-brand{font-size:23px}body .account-brand{font-size:24px}}

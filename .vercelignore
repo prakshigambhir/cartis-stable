@@ -11,3 +11,5 @@ planned/
 .env
 .env.*
 .vercel/
+
+.cursor/

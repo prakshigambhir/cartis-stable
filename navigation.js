@@ -1,6 +1,6 @@
 // Private, in-memory screen history. Never retains records, media or form values.
-let appNavigation={owner:null,epoch:null,section:'stable',stacks:{stable:[],research:[],auction:[]}},appNavigating=false;
-function appNavigationReset(){appNavigation={owner:cartisSession?.id||null,epoch:workspaceEpoch,section:'stable',stacks:{stable:[],research:[],auction:[]}}}
+let appNavigation={owner:null,epoch:null,section:'stable',stacks:{stable:[],research:[],auction:[]},trail:[]},appNavigating=false;
+function appNavigationReset(){appNavigation={owner:cartisSession?.id||null,epoch:workspaceEpoch,section:'stable',stacks:{stable:[],research:[],auction:[]},trail:[]}}
 function appNavigationSnapshot(){
  const hash=location.hash||'#overview',page=hash.slice(1).split('/')[0];
  const mode=typeof horseExperience!=='undefined'&&horseExperience.id===hash.split('/')[1]?horseExperience.mode:'private';
@@ -29,19 +29,21 @@ function appNavigationPaint(){
  appNavigation.section=current.section;
  const stack=appNavigation.stacks[current.section];
  if(!appNavigating){const key=appNavigationKey(current),found=stack.findLastIndex(s=>appNavigationKey(s)===key);if(found>=0)stack.splice(found+1);else{stack.push(current);if(stack.length>40)stack.shift()}}
+ if(!appNavigating){const last=appNavigation.trail.at(-1);if(!last||appNavigationKey(last)!==appNavigationKey(current)){appNavigation.trail.push(current);if(appNavigation.trail.length>60)appNavigation.trail.shift()}}
  const main=document.querySelector('#app');if(!main)return;
  // Replace older local back links with the same contextual action.
  for(const el of main.querySelectorAll('button,a'))if(/^Back(?:\s|$)|^←\s*(Marketplace|Back)/i.test(el.textContent.trim()))el.hidden=true;
  main.querySelector('.app-backbar')?.remove();
- const available=stack.length>1||!!appNavigationParent(current);
- main.insertAdjacentHTML('afterbegin',`<div class="app-backbar"><button type="button" class="app-back" onclick="appBack()" ${available?'':'disabled'} aria-label="Back within ${current.section==='research'?'Research center':current.section==='auction'?'Auction':'Your stable'}"><span aria-hidden="true">←</span> Back</button></div>`);
+ const available=appNavigation.trail.length>1||stack.length>1||!!appNavigationParent(current);
+ main.insertAdjacentHTML('afterbegin',`<div class="app-backbar"><button type="button" class="app-back" onclick="appBack()" ${available?'':'disabled'} aria-label="Back to previous screen"><span aria-hidden="true">←</span> Back</button></div>`);
 }
 async function appBack(){
  if(appNavigating)return;
  if(typeof exState!=='undefined'&&exState.busy)return toast('Please wait for this save to finish.');
  if(appNavigation.owner!==cartisSession?.id||appNavigation.epoch!==workspaceEpoch)appNavigationReset();
  const current=appNavigationSnapshot();if(!current)return;
- const stack=appNavigation.stacks[current.section],target=stack.length>1?stack[stack.length-2]:appNavigationParent(current);if(!target)return;
+ const stack=appNavigation.stacks[current.section],trail=appNavigation.trail,target=trail.length>1?trail[trail.length-2]:stack.length>1?stack[stack.length-2]:appNavigationParent(current);if(!target)return;
+ if(trail.length>1)trail.pop();else trail.splice(0,trail.length,target);
  if(stack.length>1)stack.pop();else stack.splice(0,stack.length,target);
  appNavigating=true;
  try{

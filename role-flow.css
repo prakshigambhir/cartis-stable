@@ -1,0 +1,13 @@
+.rf-status{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:16px 18px;margin:18px 0 24px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+body .rf-status h2{font-size:14px;font-weight:550;line-height:1.5;margin:5px 0 6px}
+body .rf-status p{font-size:12px;line-height:1.7;color:var(--muted);margin:0;max-width:620px}
+body .rf-status .rf-approver{font-size:11px;margin-top:7px}
+.rf-account-active{font-size:10px;color:var(--accent)}
+.rf-status-actions{display:flex;flex-direction:column;align-items:flex-start;gap:7px;flex-shrink:0}
+body .rf-status-actions button{font-size:12px;min-height:36px;white-space:nowrap}
+.rf-application{max-width:640px}.rf-application>.rf-status{margin:0 0 20px}
+.rf-application form>label,.rf-application #rf-reviewer-context>label{display:block;margin:17px 0}
+.rf-application label input,.rf-application label select,.rf-application label textarea{display:block;box-sizing:border-box;width:100%;margin-top:7px}
+.entry-form #rf-context{display:grid;gap:22px}.entry-form #rf-context input,.entry-form #rf-context select{box-sizing:border-box}
+.entry-form #rf-organisation[hidden]{display:none}
+@media(max-width:640px){.rf-status{display:block;padding:15px}.rf-status-actions{margin-top:13px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px}body .rf-status-actions button{min-height:44px}.rf-application input,.rf-application select,.rf-application textarea{font-size:16px}}

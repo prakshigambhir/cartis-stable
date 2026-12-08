@@ -1,6 +1,7 @@
 // Real account access. Browser profile fields never grant database access.
 let cartisProfile=null,cartisSession=null,authReady=false,workspaceReady=false,accountFailure='',authSubscription=null,accountLoad=0;
-function accountBrand(){return '<a class="brand account-brand" href="#home"><span class="brandmark">♞</span>carrot<span class="branddot">.</span></a>'}
+function carrotWordmark(){return '<span class="fc-wordmark" role="img" aria-label="feedmecarrot"><span class="fc-feedme" aria-hidden="true">feedme</span><span class="fc-carrot" aria-hidden="true">carr<svg class="fc-horseshoe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4C2.5 8 2.5 15 6 18C9 21 15 21 18 18C21.5 15 21.5 8 18 4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><g class="fc-nails"><circle cx="4.8" cy="9" r=".65"/><circle cx="4.7" cy="13.4" r=".65"/><circle cx="7" cy="17.8" r=".65"/><circle cx="19.2" cy="9" r=".65"/><circle cx="19.3" cy="13.4" r=".65"/><circle cx="17" cy="17.8" r=".65"/></g></svg>t</span></span>'}
+function accountBrand(){return '<a class="brand account-brand" href="#home" aria-label="feedmecarrot home">'+carrotWordmark()+'</a>'}
 function authRedirect(){const target=new URL('./',location.href);if(['127.0.0.1','localhost'].includes(target.hostname)&&new URLSearchParams(location.search).get('auth')==='real')target.search='?auth=real';return target.href}
 function accountMessage(message,error=false){const el=$('#account-message');if(el){el.textContent=message;el.classList.toggle('error',error)}}
 function renderAccountRoute(){
