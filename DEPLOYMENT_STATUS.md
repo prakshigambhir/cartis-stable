@@ -45,3 +45,6 @@ Published to main (0fcd5ea); production verified serving cache vetonly1. Homepag
 
 ## Stacking homepage - December 8, 2026
 Carrot moved inside the left margin with bites (top and side) revealing FEED ME behind it, subtitle removed, poster pinned on desktop while the events sheet slides over it (stacking sections), phone spacing and type sizes adjusted. No backend or auth changes. Cache stack1. 23 suites pass; the two pglite suites could not run offline.
+
+## Calendar ranges and eating animation - December 8, 2026
+Events calendar supports start/end date ranges; homepage title and carrot compacted with subtitle restored, two-point story resized, logo/carrot/text share one left margin; carrot-eating animation on load (bites appear one by one, carrot wobbles; off for reduced motion). No backend or auth changes. Cache rangebite1. 23 suites pass; the two pglite suites could not run offline.
