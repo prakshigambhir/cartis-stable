@@ -111,4 +111,4 @@ body .fmc-home .home-events-heading h2{margin:0 0 10px;font-family:Anton,Impact,
 .fmc-home .fmc-more{position:relative;z-index:2;background:#f6ecdc;border-radius:36px 36px 0 0;box-shadow:0 -18px 40px rgba(59,42,30,.10),0 -1px 0 rgba(59,42,30,.06)}
 @media(min-width:901px) and (min-height:700px){.fmc-home .fmc-hero{position:sticky;top:0;z-index:1;height:100vh;height:100svh;min-height:0}}
 @media(prefers-reduced-motion:reduce){.fmc-home .fmc-hero{position:relative!important;height:auto!important}}
-@media(max-width:640px){.fmc-home .fmc-hero{min-height:0}.fmc-home .fmc-stage{flex:none;justify-content:flex-start;padding-top:28px;padding-bottom:36px}.fmc-home .fmc-carrot-art{top:22px;margin-top:0}.fmc-home .fmc-item-title{font-size:15px}.fmc-home .fmc-item-desc{font-size:13px;line-height:1.5}.fmc-home .fmc-soon{font-size:10px}}
+@media(max-width:640px){.fmc-home .fmc-hero{min-height:0}.fmc-home .fmc-stage{flex:none;justify-content:flex-start;padding-top:28px;padding-bottom:64px}.fmc-home .fmc-carrot-art{top:22px;margin-top:0}.fmc-home .fmc-item-title{font-size:15px}.fmc-home .fmc-item-desc{font-size:13px;line-height:1.5}.fmc-home .fmc-soon{font-size:10px}}

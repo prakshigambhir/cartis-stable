@@ -42,3 +42,6 @@ One-screen "FEED ME CARROT" poster homepage (cream, saddle brown, olive; horsesh
 
 ## Homepage focus and vet-only reviewing - December 8, 2026
 Published to main (0fcd5ea); production verified serving cache vetonly1. Homepage: tighter horseshoe spacing in CARROT, Join the barn before Log in, story reduced to AI health detection (marked in development) and transparent stable management, interactive calendar for events (tap a day, swipe or arrows between months, smooth transitions) with lighter event cards. Reviewer applications are veterinarian-only in the UI; equestrians see an explanation, no form. Backend unchanged (it still accepts the legacy Equine professional role for existing records). Cache vetonly1. 23 suites pass; the two pglite suites could not run offline.
+
+## Stacking homepage - December 8, 2026
+Carrot moved inside the left margin with bites (top and side) revealing FEED ME behind it, subtitle removed, poster pinned on desktop while the events sheet slides over it (stacking sections), phone spacing and type sizes adjusted. No backend or auth changes. Cache stack1. 23 suites pass; the two pglite suites could not run offline.
