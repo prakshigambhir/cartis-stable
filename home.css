@@ -11,13 +11,13 @@ body.entry-mode .carrot-home.fmc-home{--ink:#3b2a1e;--muted:#6b5444;--line:#d9c9
 .fmc-home .fmc-link:hover{color:#5f6f32}
 .fmc-home .fmc-join{padding:0 20px;border-radius:999px;background:#3b2a1e;color:#f6eddf}
 .fmc-home .fmc-join:hover{background:#5a4130;color:#f6eddf}
-.fmc-home .fmc-stage{position:relative;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding:20px 0}
-body .carrot-home .fmc-title{position:relative;z-index:1;margin:0;font-family:Anton,Impact,'Arial Narrow Bold',sans-serif;font-weight:400;font-size:clamp(84px,13vw,200px);line-height:.86;letter-spacing:-.01em;text-transform:uppercase;color:#3b2a1e}
+.fmc-home .fmc-stage{position:relative;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;padding:20px 0}
+body .carrot-home .fmc-title{position:relative;z-index:1;margin:0;font-family:Anton,Impact,'Arial Narrow Bold',sans-serif;font-weight:400;font-size:clamp(84px,min(13vw,21vh),200px);line-height:.86;letter-spacing:-.01em;text-transform:uppercase;color:#3b2a1e}
 .fmc-home .fmc-title>span{display:block}
 .fmc-home .fmc-word{white-space:nowrap}
 .fmc-home .fmc-shoe{display:inline-block;width:.6em;height:.74em;margin:0 -.045em 0 -.035em;vertical-align:-.02em;overflow:visible}
 .fmc-home .fmc-nails{fill:#efe4d2}
-.fmc-home .fmc-carrot-art{position:absolute;z-index:2;right:38%;top:0;height:82%;max-height:640px;transform:rotate(18deg);pointer-events:none}
+.fmc-home .fmc-carrot-art{position:absolute;z-index:2;left:43%;top:0;height:82%;max-height:640px;transform:rotate(-18deg);pointer-events:none}
 .fmc-home .fmc-tagline{position:relative;z-index:3;max-width:36rem;margin:24px 0 0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:28px;line-height:1.2;color:#6b4a30}
 .fmc-home .fmc-strip{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 32px;padding-top:18px;border-top:1px solid rgba(59,42,30,.3)}
 .fmc-home .fmc-strip>a,.fmc-home .fmc-strip>button{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:0;background:none;border:0;font:inherit;text-align:left;color:#3b2a1e;text-decoration:none;cursor:pointer}
@@ -27,8 +27,8 @@ body .carrot-home .fmc-title{position:relative;z-index:1;margin:0;font-family:An
 .fmc-home .fmc-item-desc{font-size:14px;line-height:1.45;color:#6b5444}
 .fmc-home a:focus-visible,.fmc-home button:focus-visible{outline:2px solid #3b2a1e;outline-offset:4px}
 .fmc-home .fmc-more{box-sizing:border-box;width:100%;padding:36px clamp(20px,3vw,40px) 0}
-@media(max-width:900px){.fmc-home .fmc-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.fmc-home .fmc-carrot-art{right:12%;height:70%}}
-@media(max-width:640px){.fmc-home .fmc-hero{padding:16px 20px 24px}.fmc-home .fmc-nav-actions{gap:2px 18px}.fmc-home .fmc-link,.fmc-home .fmc-join{font-size:11px}.fmc-home .fmc-carrot-art{right:-4%;top:10%;height:52%}.fmc-home .fmc-tagline{font-size:22px;max-width:16rem}.fmc-home .fmc-strip{grid-template-columns:1fr;gap:12px}}
+@media(max-width:900px){.fmc-home .fmc-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.fmc-home .fmc-carrot-art{left:8%;height:70%}}
+@media(max-width:640px){.fmc-home .fmc-hero{padding:16px 20px 24px}.fmc-home .fmc-nav-actions{gap:2px 18px}.fmc-home .fmc-link,.fmc-home .fmc-join{font-size:11px}.fmc-home .fmc-carrot-art{left:-4%;top:10%;height:52%}.fmc-home .fmc-tagline{font-size:22px;max-width:16rem}.fmc-home .fmc-strip{grid-template-columns:1fr;gap:12px}}
 body .carrot-home h2{font-size:14px;font-weight:550;letter-spacing:-.2px;margin:0 0 10px}
 .carrot-home .home-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0 28px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
 .carrot-home .home-footer p{margin:0;font-size:11px;line-height:1.7}
@@ -106,3 +106,8 @@ body .fmc-home .home-events-heading h2{margin:0 0 10px;font-family:Anton,Impact,
 @media(max-width:640px){.fmc-home .home-event-row{grid-template-columns:60px minmax(0,1fr);padding:14px}.fmc-home .home-event-row>a{grid-column:2;justify-self:start;min-height:36px;padding:0}.fmc-home .fmc-ev-day{font-size:32px}.fmc-home .fmc-ev-head button{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.fmc-home .fmc-cal-grid,.fmc-home .fmc-cal-day,.fmc-home .home-event-row,.fmc-home .home-events-empty{animation:none!important;transition:none!important}}
 @media(max-width:900px){.fmc-home .fmc-strip-two{grid-template-columns:1fr}}
+
+/* Stacking sections: the poster stays pinned while the events sheet slides up over it */
+.fmc-home .fmc-more{position:relative;z-index:2;background:#f6ecdc;border-radius:36px 36px 0 0;box-shadow:0 -18px 40px rgba(59,42,30,.10),0 -1px 0 rgba(59,42,30,.06)}
+@media(min-width:901px) and (min-height:700px){.fmc-home .fmc-hero{position:sticky;top:0;z-index:1;height:100vh;height:100svh;min-height:0}}
+@media(prefers-reduced-motion:reduce){.fmc-home .fmc-hero{position:relative!important;height:auto!important}}
