@@ -11,13 +11,13 @@ body.entry-mode .carrot-home.fmc-home{--ink:#3b2a1e;--muted:#6b5444;--line:#d9c9
 .fmc-home .fmc-link:hover{color:#5f6f32}
 .fmc-home .fmc-join{padding:0 20px;border-radius:999px;background:#3b2a1e;color:#f6eddf}
 .fmc-home .fmc-join:hover{background:#5a4130;color:#f6eddf}
-.fmc-home .fmc-stage{--carrot-h:min(46vh,440px);--stage-top:clamp(20px,6vh,64px);position:relative;flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start;padding:var(--stage-top) 0 24px calc(var(--carrot-h) * .31)}
+.fmc-home .fmc-stage{--carrot-h:min(46vh,440px);--stage-top:clamp(20px,6vh,64px);position:relative;flex:none;display:flex;flex-direction:column;justify-content:flex-start;padding:var(--stage-top) 0 24px calc(var(--carrot-h) * .24)}
 body .carrot-home .fmc-title{position:relative;z-index:1;margin:0;font-family:Anton,Impact,'Arial Narrow Bold',sans-serif;font-weight:400;font-size:clamp(64px,min(9.5vw,15vh),150px);line-height:.86;letter-spacing:-.01em;text-transform:uppercase;color:#3b2a1e}
 .fmc-home .fmc-title>span{display:block}
 .fmc-home .fmc-word{white-space:nowrap}
 .fmc-home .fmc-shoe{display:inline-block;width:.6em;height:.74em;margin:0 -.045em 0 -.035em;vertical-align:-.02em;overflow:visible}
 .fmc-home .fmc-nails{fill:#efe4d2}
-.fmc-home .fmc-carrot-art{position:absolute;z-index:2;left:0;top:calc(var(--stage-top) - var(--carrot-h) * .05);height:var(--carrot-h);margin-top:0;transform:translateX(-16%) rotate(18deg);pointer-events:none}
+.fmc-home .fmc-carrot-art{position:absolute;z-index:2;left:0;top:calc(var(--stage-top) - var(--carrot-h) * .05);height:var(--carrot-h);margin-top:0;transform:translateX(-26%) rotate(18deg);pointer-events:none}
 .fmc-home .fmc-tagline{position:relative;z-index:3;max-width:36rem;margin:24px 0 0;font-family:'Instrument Serif',Georgia,serif;font-style:normal;font-size:30px;line-height:1.2;color:#6b4a30}
 .fmc-home .fmc-strip{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 32px;padding-top:18px;border-top:1px solid rgba(59,42,30,.3)}
 .fmc-home .fmc-strip>a,.fmc-home .fmc-strip>button{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:0;background:none;border:0;font:inherit;text-align:left;color:#3b2a1e;text-decoration:none;cursor:pointer}
@@ -114,7 +114,7 @@ body .fmc-home .home-events-heading h2{margin:0 0 10px;font-family:Anton,Impact,
 @media(max-width:640px){.fmc-home .fmc-hero{min-height:0}.fmc-home .fmc-stage{--stage-top:28px;flex:none;padding-bottom:56px}.fmc-home .fmc-item-title{font-size:19px}.fmc-home .fmc-item-desc{font-size:15px;line-height:1.5}.fmc-home .fmc-soon{font-size:10px}.fmc-home .fmc-strip{gap:22px}}
 
 /* Bigger story strip */
-.fmc-home .fmc-strip-two{gap:24px 64px;padding-top:26px}
+.fmc-home .fmc-strip-two{gap:24px 64px;padding-top:26px;margin-top:clamp(40px,8vh,88px)}
 .fmc-home .fmc-strip-two .fmc-num{font-size:12px}
 .fmc-home .fmc-strip-two .fmc-item-title{font-size:clamp(20px,1.9vw,28px);font-weight:650;letter-spacing:-.4px;line-height:1.2;margin:2px 0 6px}
 .fmc-home .fmc-strip-two .fmc-item-desc{font-size:clamp(15px,1.2vw,18px);line-height:1.55;max-width:36rem}
@@ -137,3 +137,7 @@ body .fmc-home .home-events-heading h2{margin:0 0 10px;font-family:Anton,Impact,
 @keyframes fmcBite{from{transform:scale(0)}to{transform:scale(1)}}
 @keyframes fmcChomp{0%,100%{transform:none}8%{transform:rotate(-3deg)}16%{transform:rotate(1deg)}31%{transform:rotate(-2.5deg)}39%{transform:rotate(.8deg)}49%{transform:rotate(-2deg)}57%{transform:rotate(.6deg)}67%{transform:rotate(-1.6deg)}75%{transform:rotate(.4deg)}86%{transform:rotate(-.6deg)}}
 @media(prefers-reduced-motion:reduce){.fmc-home .fmc-carrot-art mask circle,.fmc-home .fmc-carrot-wobble{animation:none!important}}
+
+/* One left edge for everything */
+body .fmc-home .fmc-nav .home-brand{padding:0;margin:0}
+@media(max-width:640px){.fmc-home .fmc-strip-two{margin-top:0}}
