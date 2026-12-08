@@ -73,8 +73,8 @@ body .fmc-home .home-events-heading h2{margin:0 0 10px;font-family:Anton,Impact,
 .fmc-home .fmc-cal-day.has-events::after{content:'';position:absolute;bottom:6px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#5f6f32;transition:background .3s cubic-bezier(.32,.72,0,1)}
 .fmc-home .fmc-cal-day.is-selected{background:#5f6f32;color:#fbf6ee;font-weight:650;animation:fmcPop .45s cubic-bezier(.34,1.56,.64,1)}
 .fmc-home .fmc-cal-day.is-selected::after{background:#fbf6ee}
-.fmc-home .fmc-ev-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:6px 0 14px}
-.fmc-home .fmc-ev-head h3{margin:0;font-size:22px;font-weight:650;letter-spacing:-.4px;color:#3b2a1e}
+.fmc-home .fmc-ev-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 14px}
+.fmc-home .fmc-ev-head h3{margin:0;font-size:22px;font-weight:650;line-height:1;letter-spacing:-.4px;color:#3b2a1e}
 .fmc-home .fmc-ev-head span{font-size:13px;color:#8a7563}
 .fmc-home .fmc-ev-head button{margin-left:auto;min-height:36px;padding:0 14px;border:1px solid #d9c9b0;border-radius:999px;background:#f8f1e6;font:inherit;font-size:13px;color:#3b2a1e;cursor:pointer;transition:background .25s cubic-bezier(.32,.72,0,1)}
 .fmc-home .fmc-ev-head button:hover{background:#efe3d0}
