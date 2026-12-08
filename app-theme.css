@@ -1,0 +1,66 @@
+/* Signed-in app theme: matches the FEED ME CARROT homepage (cream, saddle brown, olive) with soft, quick motion.
+   Loaded last. Scoped to the app shell (not the public homepage or sign-in screens). */
+body:not(.entry-mode){--ink:#3b2a1e;--muted:#6b5444;--line:#e6d8c3;--surface:#f6eddf;--cream:#fbf6ee;--accent:#76563e;--brand-hole:#f6eddf;--ease:cubic-bezier(.32,.72,0,1);background:#f6eddf;color:#3b2a1e}
+body:not(.entry-mode),body.workspace-screen:not(.entry-mode){background:#f6eddf}
+body:not(.entry-mode) .shell,body.workspace-screen:not(.entry-mode) .shell{background:#f6eddf;color:#3b2a1e}
+
+/* Header + section switch */
+body:not(.entry-mode) .shell>header.carrot-section-header,body.workspace-screen:not(.entry-mode) .shell>header.carrot-section-header{background:rgba(246,237,223,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid #e6d8c3}
+body:not(.entry-mode) .carrot-sections{background:#ebdfcb;border:1px solid #e0d0b8;padding:4px}
+body:not(.entry-mode) .carrot-section{color:#6b5444;font-weight:500;transition:background .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease),transform .2s var(--ease)}
+body:not(.entry-mode) .carrot-section:hover{color:#3b2a1e}
+body:not(.entry-mode) .carrot-section:active{transform:scale(.97)}
+body:not(.entry-mode) .carrot-section.selected{background:#fbf6ee;color:#3b2a1e;font-weight:600;box-shadow:0 1px 2px rgba(59,42,30,.08),0 4px 12px rgba(59,42,30,.08)}
+body:not(.entry-mode) .nc-bell{color:#3b2a1e;transition:background .3s var(--ease),transform .2s var(--ease)}
+body:not(.entry-mode) .nc-bell:active{transform:scale(.94)}
+
+/* Sidebar */
+body:not(.entry-mode) aside#sidebar,body.workspace-screen:not(.entry-mode) #sidebar{background:#efe4d2;border-right:1px solid #e3d4bd}
+body:not(.entry-mode) aside a,body:not(.entry-mode) aside button{transition:background .3s var(--ease),color .3s var(--ease),transform .2s var(--ease)}
+body:not(.entry-mode) aside nav a{color:#6b5444;border-radius:14px}
+body:not(.entry-mode) aside nav a:hover{background:#e8dbc6;color:#3b2a1e}
+body:not(.entry-mode) aside nav a:active{transform:scale(.98)}
+body:not(.entry-mode) aside nav a.active,body.workspace-screen:not(.entry-mode) nav a.active,body:not(.entry-mode) aside nav a[aria-current="page"]{background:#fbf6ee;color:#3b2a1e;font-weight:600;box-shadow:0 1px 2px rgba(59,42,30,.06)}
+
+/* Page headings: the homepage's display type, at a working size */
+body:not(.entry-mode) #app .page-heading h1,body:not(.entry-mode) #app>h1,body:not(.entry-mode) #app .ws-top h1,body:not(.entry-mode) #app .ex-heading h1{font-family:Anton,Impact,'Arial Narrow Bold',sans-serif;font-weight:400;font-size:clamp(30px,3vw,40px);line-height:1;letter-spacing:.2px;text-transform:uppercase;color:#3b2a1e}
+body:not(.entry-mode) #app h2,body:not(.entry-mode) #app h3{color:#3b2a1e}
+body:not(.entry-mode) #app .subtitle,body:not(.entry-mode) #app .ex-muted{color:#7a6a5c}
+
+/* Back */
+body:not(.entry-mode) .app-back{color:#6b5444;border-radius:999px;transition:background .3s var(--ease),color .3s var(--ease),transform .2s var(--ease)}
+body:not(.entry-mode) .app-back:not(:disabled):hover{background:#ebdfcb;color:#3b2a1e}
+body:not(.entry-mode) .app-back:not(:disabled):hover span{transform:translateX(-2px)}
+body:not(.entry-mode) .app-back span{display:inline-block;transition:transform .3s var(--ease)}
+
+/* Cards and panels */
+body:not(.entry-mode) #app :is(.panel,.ws-empty,.events-filters,.ex-panel:not(.rf-application),.rf-status,.rs-empty,.ex-case-row,.rs-owner-row,.discovered-card){background:#fbf6ee;border:1px solid #e6d8c3;border-radius:20px;box-shadow:0 1px 2px rgba(59,42,30,.04)}
+body:not(.entry-mode) #app :is(.discovered-card,.ex-case-row:not(.rf-locked-row),.rs-owner-row,.horse-card,.ws-horse){transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .35s var(--ease)}
+body:not(.entry-mode) #app :is(.discovered-card,.ex-case-row:not(.rf-locked-row):not(:disabled),.rs-owner-row,.horse-card,.ws-horse):hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(59,42,30,.09)}
+
+/* Buttons: soft pills with a press response */
+body:not(.entry-mode) :is(#app,#modal) .btn{border-radius:999px;padding-left:18px;padding-right:18px;border-color:#dccab0;background:#fbf6ee;color:#3b2a1e;transition:background .3s var(--ease),color .3s var(--ease),box-shadow .3s var(--ease),transform .18s var(--ease)}
+body:not(.entry-mode) :is(#app,#modal) .btn:hover{background:#f1e6d5}
+body:not(.entry-mode) :is(#app,#modal) :is(.btn.primary,.ws-solid,.primary){background:#3b2a1e;border-color:#3b2a1e;color:#fbf6ee}
+body:not(.entry-mode) :is(#app,#modal) :is(.btn.primary,.ws-solid,.primary):hover{filter:none;background:#5a4130}
+body:not(.entry-mode) #app .tabbar .btn,body:not(.entry-mode) #app .ex-tabs button{background:transparent;border-color:transparent;box-shadow:none}
+body:not(.entry-mode) :is(#app,#modal) .btn.active,body:not(.entry-mode) #app .tabbar .btn[aria-pressed="true"],body:not(.entry-mode) #app .ex-tabs button.active,body:not(.entry-mode) #app .ex-tabs button[aria-selected="true"]{background:#fbf6ee;color:#3b2a1e;font-weight:600;box-shadow:0 1px 2px rgba(59,42,30,.08),0 4px 12px rgba(59,42,30,.07)}
+body:not(.entry-mode) :is(#app,#modal) :is(.btn,button):not(:disabled):active{transform:scale(.97)}
+body:not(.entry-mode) #app .tabbar,body:not(.entry-mode) #app .ex-tabs{background:#ebdfcb;border-radius:999px;padding:4px}
+
+/* Fields */
+body:not(.entry-mode) :is(#app,#modal) :is(input,select,textarea){background:#fffaf2;border-color:#dccab0;border-radius:12px;color:#3b2a1e;transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
+body:not(.entry-mode) :is(#app,#modal) :is(input,select,textarea):focus{outline:none;border-color:#5f6f32;box-shadow:0 0 0 3px rgba(95,111,50,.18)}
+body:not(.entry-mode) :is(#app,#modal) :is(a,button):focus-visible{outline:2px solid #5f6f32;outline-offset:3px}
+
+/* Dialogs and toasts */
+body:not(.entry-mode) #modal #modal-content{background:#fbf6ee;border:1px solid #e6d8c3;border-radius:24px;box-shadow:0 24px 60px rgba(59,42,30,.22);animation:appSheetIn .45s var(--ease) both}
+body:not(.entry-mode) .toast,body:not(.entry-mode) #toast{background:#3b2a1e;color:#fbf6ee;border-radius:14px}
+
+/* Screen change: content rises in gently (triggered from navigation.js) */
+#app.app-enter>:not(.app-backbar){animation:appRise .45s var(--ease) both}
+#app.app-enter>:nth-child(3){animation-delay:40ms}
+#app.app-enter>:nth-child(n+4){animation-delay:80ms}
+@keyframes appRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes appSheetIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#app.app-enter>*,body:not(.entry-mode) #modal #modal-content{animation:none!important}body:not(.entry-mode) *{transition:none!important}}

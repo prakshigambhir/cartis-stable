@@ -10,8 +10,8 @@ function appNavigationPaint(){
  // Replace older local back links with the single Back to Your stable action.
  for(const el of main.querySelectorAll('button,a'))if(/^Back(?:\s|$)|^←\s*(Marketplace|Back)/i.test(el.textContent.trim()))el.hidden=true;
  main.querySelector('.app-backbar')?.remove();
- const home=appNavigationAtHome();
- main.insertAdjacentHTML('afterbegin',`<div class="app-backbar"><button type="button" class="app-back" onclick="appBack()" ${home?'disabled':''} aria-label="Back to Your stable"><span aria-hidden="true">←</span> Back</button></div>`);
+ if(appNavigationAtHome())return;
+ main.insertAdjacentHTML('afterbegin',`<div class="app-backbar"><button type="button" class="app-back" onclick="appBack()" aria-label="Back to Your stable"><span aria-hidden="true">←</span> Back</button></div>`);
 }
 async function appBack(){
  if(appNavigating)return;
@@ -26,6 +26,8 @@ async function appBack(){
   render();
  }finally{appNavigating=false;appNavigationPaint()}
 }
-const appNavigationRender=render;render=function(){appNavigationRender();appNavigationPaint()};
+let appLastScreen=null,appEnterTimer=null;
+function appMarkScreenChange(){const main=document.querySelector?.('#app'),key=location.hash||APP_HOME;if(!main||key===appLastScreen)return;appLastScreen=key;if(!main.classList)return;main.classList.remove('app-enter');void main.offsetWidth;main.classList.add('app-enter');clearTimeout(appEnterTimer);appEnterTimer=setTimeout(()=>main.classList.remove('app-enter'),700)}
+const appNavigationRender=render;render=function(){appNavigationRender();appNavigationPaint();appMarkScreenChange()};
 const appNavigationResearchPaint=exPaintPage;exPaintPage=function(){appNavigationResearchPaint();if(location.hash==='#experts')appNavigationPaint()};
 const appNavigationClear=clearWorkspaceMemory;clearWorkspaceMemory=function(){appNavigationClear();appNavigationReset()};

@@ -23,7 +23,7 @@ Plain HTML/CSS and classic JavaScript; hash routes; no React/bundler/build. Keep
 - auction-availability.js: Coming soon; retains drafts, blocks trading/public buyer screens.
 - profile-menu.js: sidebar-bottom avatar with only Your profile and Sign out.
 
-Inter font, white/soft grey/charcoal/brown palette, compact text and soft rounded controls. Final style layers include stable-layout.css, horse-upload.css, events-layout.css, profile-menu.css, ui-refinement.css. Avoid banners, giant text, unnecessary CTAs, arbitrary divider lines and nested scrolling.
+The signed-in app matches the homepage: app-theme.css (loaded last, scoped to body:not(.entry-mode)) sets cream #f6eddf/#fbf6ee surfaces, saddle brown #3b2a1e text and primary pill buttons, olive #5f6f32 focus rings, Anton page titles at 30–40px, rounded 20px cards, pill tabs and soft hover/press motion; navigation.js adds .app-enter on screen changes so content rises in. Inter body text. Reduced motion turns animation off. Avoid banners, unnecessary CTAs, arbitrary divider lines and nested scrolling.
 
 ## Workflow and privacy decisions
 Owner uploads a case. An eligible existing verified vet is reserved immediately and sees only opaque case metadata while anonymous evidence is pending. Administrator checks a separate anonymous copy before evidence access. First submission passes to a different qualified second reviewer, without exposing first-review notes or owner identity. My cases shows generic Submitted/In review/Complete progress and omits reviewer settings/privacy disclosure. Never invent privacy approvals, qualifications, findings, AI predictions, evaluation scores or clinical-validity claims.
