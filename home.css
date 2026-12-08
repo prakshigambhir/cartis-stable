@@ -28,7 +28,7 @@ body .carrot-home .fmc-title{position:relative;z-index:1;margin:0;font-family:An
 .fmc-home a:focus-visible,.fmc-home button:focus-visible{outline:2px solid #3b2a1e;outline-offset:4px}
 .fmc-home .fmc-more{box-sizing:border-box;width:100%;padding:36px clamp(20px,3vw,40px) 0}
 @media(max-width:900px){.fmc-home .fmc-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.fmc-home .fmc-stage{--carrot-h:min(52vh,480px)}}
-@media(max-width:640px){.fmc-home .fmc-hero{padding:16px 20px 24px}.fmc-home .fmc-nav-actions{gap:2px 18px}.fmc-home .fmc-link,.fmc-home .fmc-join{font-size:11px}.fmc-home .fmc-stage{--carrot-h:220px}.fmc-home .fmc-tagline{font-size:22px;max-width:16rem}.fmc-home .fmc-strip{grid-template-columns:1fr;gap:12px}}
+@media(max-width:640px){.fmc-home .fmc-hero{padding:16px 20px 24px}.fmc-home .fmc-nav-actions{gap:2px 18px}.fmc-home .fmc-link,.fmc-home .fmc-join{font-size:11px}.fmc-home .fmc-stage{--carrot-h:220px}.fmc-home .fmc-tagline{font-size:18px;line-height:1.35;max-width:17rem;margin-top:18px}.fmc-home .fmc-strip{grid-template-columns:1fr;gap:12px}}
 body .carrot-home h2{font-size:14px;font-weight:550;letter-spacing:-.2px;margin:0 0 10px}
 .carrot-home .home-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0 28px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
 .carrot-home .home-footer p{margin:0;font-size:11px;line-height:1.7}
@@ -111,3 +111,4 @@ body .fmc-home .home-events-heading h2{margin:0 0 10px;font-family:Anton,Impact,
 .fmc-home .fmc-more{position:relative;z-index:2;background:#f6ecdc;border-radius:36px 36px 0 0;box-shadow:0 -18px 40px rgba(59,42,30,.10),0 -1px 0 rgba(59,42,30,.06)}
 @media(min-width:901px) and (min-height:700px){.fmc-home .fmc-hero{position:sticky;top:0;z-index:1;height:100vh;height:100svh;min-height:0}}
 @media(prefers-reduced-motion:reduce){.fmc-home .fmc-hero{position:relative!important;height:auto!important}}
+@media(max-width:640px){.fmc-home .fmc-hero{min-height:0}.fmc-home .fmc-stage{flex:none;justify-content:flex-start;padding-top:28px;padding-bottom:36px}.fmc-home .fmc-carrot-art{top:22px;margin-top:0}.fmc-home .fmc-item-title{font-size:15px}.fmc-home .fmc-item-desc{font-size:13px;line-height:1.5}.fmc-home .fmc-soon{font-size:10px}}
