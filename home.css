@@ -111,14 +111,14 @@ body .fmc-home .home-events-heading h2{margin:0 0 10px;font-family:Anton,Impact,
 .fmc-home .fmc-more{position:relative;z-index:2;background:#f6ecdc;border-radius:36px 36px 0 0;box-shadow:0 -18px 40px rgba(59,42,30,.10),0 -1px 0 rgba(59,42,30,.06)}
 @media(min-width:901px) and (min-height:700px){.fmc-home .fmc-hero{position:sticky;top:0;z-index:1;height:100vh;height:100svh;min-height:0}}
 @media(prefers-reduced-motion:reduce){.fmc-home .fmc-hero{position:relative!important;height:auto!important}}
-@media(max-width:640px){.fmc-home .fmc-hero{min-height:0}.fmc-home .fmc-stage{--stage-top:28px;flex:none;padding-bottom:56px}.fmc-home .fmc-item-title{font-size:19px}.fmc-home .fmc-item-desc{font-size:15px;line-height:1.5}.fmc-home .fmc-soon{font-size:10px}.fmc-home .fmc-strip{gap:22px}}
+@media(max-width:640px){.fmc-home .fmc-hero{min-height:0}.fmc-home .fmc-stage{--stage-top:28px;flex:none;padding-bottom:56px}.fmc-home .fmc-item-title{font-size:17px}.fmc-home .fmc-item-desc{font-size:14px;line-height:1.5}.fmc-home .fmc-soon{font-size:10px}.fmc-home .fmc-strip{gap:22px}}
 
 /* Bigger story strip */
 .fmc-home .fmc-strip-two{gap:24px 64px;padding-top:26px;margin-top:clamp(40px,8vh,88px)}
 .fmc-home .fmc-strip-two .fmc-num{font-size:12px}
-.fmc-home .fmc-strip-two .fmc-item-title{font-size:clamp(20px,1.9vw,28px);font-weight:650;letter-spacing:-.4px;line-height:1.2;margin:2px 0 6px}
-.fmc-home .fmc-strip-two .fmc-item-desc{font-size:clamp(15px,1.2vw,18px);line-height:1.55;max-width:36rem}
-.fmc-home .fmc-strip-two .fmc-soon{font-size:11px;vertical-align:4px}
+.fmc-home .fmc-strip-two .fmc-item-title{font-size:clamp(17px,1.35vw,20px);font-weight:650;letter-spacing:-.2px;line-height:1.25;margin:2px 0 4px}
+.fmc-home .fmc-strip-two .fmc-item-desc{font-size:clamp(14px,1.05vw,16px);line-height:1.55;max-width:34rem}
+.fmc-home .fmc-strip-two .fmc-soon{font-size:10px;vertical-align:2px}
 /* Calendar range selection (iOS-style pill) */
 .fmc-home .fmc-cal-grid{column-gap:0;row-gap:4px}
 .fmc-home .fmc-cal-day.in-range{border-radius:0;background:#e3e7d2;color:#3b2a1e}
