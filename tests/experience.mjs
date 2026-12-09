@@ -1,0 +1,12 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const src=fs.readFileSync(new URL('../experience.js',import.meta.url),'utf8');
+const m=src.match(/function xpSplit\(text\)\{[^\n]*?\}\}/);assert(m,'xpSplit exists');
+const ctx=vm.createContext({});vm.runInContext(m[0],ctx);const split=t=>vm.runInContext(`xpSplit(${JSON.stringify(t)})`,ctx);
+let r=split('Swelling on the left fore.\n\nQuestion for the vet: Should I call my vet?');assert.equal(r.obs,'Swelling on the left fore.');assert.equal(r.q,'Should I call my vet?');
+r=split('Only an observation');assert.equal(r.obs,'Only an observation');assert.equal(r.q,'');
+r=split('');assert.equal(r.obs,'');assert.equal(r.q,'');
+assert.match(src,/name="permissionAttested" required/,'Permission stays required on the capture form');
+assert.match(src,/id="ex-upload"/,'Capture form keeps the existing submit pipeline id');
+assert.match(src,/overview=workspace/,'Stable route uses the new gallery');
+assert(!/home\.(js|css)/.test(src),'Experience layer does not touch the homepage');
+console.log('Passed experience: observation/question split, capture form keeps permission and submit pipeline, stable gallery wired.');
