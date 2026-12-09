@@ -296,3 +296,46 @@ body #app .xp-review .xp-review-stage .ex-quiet{color:#3b2a1e}
 .xp-cap-top b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .xp-cap-top>:first-child{justify-self:start}
 @media(min-width:761px){.xp-sheet .xp-close{top:32px;right:32px}}
+
+/* ---------- Horse photo gallery (in the horse sheet) ---------- */
+.xp-photos-block{grid-column:1/-1}
+.xp-count{font-size:13px;color:#8a7563}
+.xp-photos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,180px);gap:12px;margin-top:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:thin}
+.xp-photo{position:relative;display:block;aspect-ratio:4/5;margin:0;padding:0;border:0;border-radius:18px;overflow:hidden;background:#ebdfcb;cursor:pointer;scroll-snap-align:start;animation:xpCardIn .5s var(--xp-ease) both;animation-delay:calc(160ms + var(--j,0)*50ms);transition:transform .25s var(--xp-ease)}
+.xp-photo:hover{transform:translateY(-3px)}.xp-photo:active{transform:scale(.97)}
+.xp-photo:focus-visible{outline:2px solid #5f6f32;outline-offset:3px}
+.xp-photo img,.xp-photo video{width:100%;height:100%;object-fit:cover;display:block}
+.xp-photo.is-video{cursor:default}.xp-photo.is-video:hover{transform:none}
+.xp-photo-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:transparent;border:2px dashed #cdb898;color:#6b5444}
+.xp-photo-add .xp-add-mark{width:52px;height:52px}
+.xp-photo-add b{font-size:14px;font-weight:600}
+.xp-photo-add:hover{background:#f1e6d5}
+@media(max-width:760px){.xp-photos{grid-auto-columns:42%;gap:10px}}
+
+/* Full-screen photo viewer */
+.xp-viewer{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:72px var(--xp-pad) 56px;background:rgba(239,228,210,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);animation:xpFade .3s var(--xp-ease) both}
+.xp-viewer img{max-width:100%;max-height:100%;border-radius:22px;box-shadow:0 20px 60px rgba(59,42,30,.2);object-fit:contain;animation:xpZoomIn .4s var(--xp-ease) both}
+.xp-viewer img.is-in{animation:xpZoomIn .35s var(--xp-ease) both}
+.xp-viewer .xp-close{top:var(--xp-pad);right:var(--xp-pad);background:#fbf6ee}
+.xp-view-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;border-radius:50%;background:#fbf6ee;color:#3b2a1e;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(59,42,30,.1)}
+.xp-view-nav.prev{left:var(--xp-pad)}.xp-view-nav.next{right:var(--xp-pad)}
+.xp-view-nav:active{transform:translateY(-50%) scale(.92)}
+.xp-view-count{position:absolute;bottom:18px;left:0;right:0;margin:0;text-align:center;font-size:13px;color:#6b5444}
+@media(max-width:760px){.xp-view-nav{top:auto;bottom:10px;transform:none;width:44px;height:44px}.xp-view-nav:active{transform:scale(.92)}}
+@media(prefers-reduced-motion:reduce){.xp-photo,.xp-viewer,.xp-viewer img{animation:none!important}}
+
+/* Add / edit horse: take a photo or choose from the library */
+#modal .horse-upload.xp-horse-media{padding:20px;border-radius:20px;background:#f3e9da}
+#modal .xp-horse-media .horse-upload-heading h3{font-size:16px;font-weight:600;color:#3b2a1e}
+.xp-media-pick{display:flex;flex-wrap:wrap;gap:10px}
+.xp-media-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:1px solid #dccab0;border-radius:999px;background:#fbf6ee;color:#3b2a1e;font-size:14px;font-weight:600;cursor:pointer;overflow:hidden;transition:background .25s var(--xp-ease),transform .18s var(--xp-ease)}
+.xp-media-btn.is-primary{background:#3b2a1e;border-color:#3b2a1e;color:#fbf6ee}
+.xp-media-btn:hover{background:#f1e6d5}.xp-media-btn.is-primary:hover{background:#5a4130}
+.xp-media-btn:active{transform:scale(.96)}
+.xp-media-btn:focus-within{outline:2px solid #5f6f32;outline-offset:3px}
+.xp-media-btn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.xp-horse-media .horse-upload-previews :is(img,video){height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+@media(max-width:480px){.xp-media-btn{flex:1 1 100%}}
+.xp-view-count{pointer-events:none}
+@media(max-width:760px){.xp-view-count{bottom:24px}.xp-view-nav{z-index:1}}
+#modal .xp-horse-media .horse-upload-previews{grid-template-columns:repeat(auto-fill,minmax(110px,150px))}

@@ -9,4 +9,6 @@ assert.match(src,/name="permissionAttested" required/,'Permission stays required
 assert.match(src,/id="ex-upload"/,'Capture form keeps the existing submit pipeline id');
 assert.match(src,/overview=workspace/,'Stable route uses the new gallery');
 assert(!/home\.(js|css)/.test(src),'Experience layer does not touch the homepage');
-console.log('Passed experience: observation/question split, capture form keeps permission and submit pipeline, stable gallery wired.');
+assert.match(src,/capture="environment" onchange="horseUploadChoose\(event\)"/,'Add horse offers Take a photo through the existing upload pipeline');
+assert.match(src,/function xpPhotos\(h\)/,'Horse sheet has a photo gallery');
+console.log('Passed experience: add-horse camera, horse photo gallery, observation/question split, capture form keeps permission and submit pipeline, stable gallery wired.');
