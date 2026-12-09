@@ -49,7 +49,7 @@ Carrot moved inside the left margin with bites (top and side) revealing FEED ME 
 ## Calendar ranges and eating animation - December 8, 2026
 Events calendar supports start/end date ranges; homepage title and carrot compacted with subtitle restored, two-point story resized, logo/carrot/text share one left margin; carrot-eating animation on load (bites appear one by one, carrot wobbles; off for reduced motion). No backend or auth changes. Cache rangebite1. 23 suites pass; the two pglite suites could not run offline.
 
-## Internal app redesign - December 9, 2026 (committed locally, NOT published)
+## Internal app redesign - December 9, 2026 (published to main 13df1d5; production verified serving round1)
 Homepage untouched. Local commits on top of live rangebite1: reviewer form type sizes (formtype1); Back always returns to Your stable and vets see linked cases locked until approved (vetqueue); app-theme.css homepage palette for signed-in pages (theme1); experience.js/css one-screen interactions (onescreen1):
 - Your stable is a photo gallery of the user's horses (title only, no subtitles). Tapping a horse morphs its photo into a full-screen sheet (View Transitions, reduced-motion safe) with Routine, Care and Training & updates; Edit opens the existing routine/quick-entry/health panels. Escape or × closes.
 - Research center > New case is a full-screen camera: take/choose a photo or video, draw on it with the existing markup tools, then type the observation and the question for the vet. Stored as the existing description field ("observation\n\nQuestion for the vet: question"); same create_case payload keys, permission still required.
