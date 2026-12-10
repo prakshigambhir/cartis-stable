@@ -110,6 +110,8 @@ body .fmc-home .home-events-heading h2{margin:0 0 10px;font-family:Anton,Impact,
 /* Stacking sections: the poster stays pinned while the events sheet slides up over it */
 .fmc-home .fmc-more{position:relative;z-index:2;background:#f6ecdc;border-radius:36px 36px 0 0;box-shadow:0 -18px 40px rgba(59,42,30,.10),0 -1px 0 rgba(59,42,30,.06)}
 @media(min-width:901px) and (min-height:700px){.fmc-home .fmc-hero{position:sticky;top:0;z-index:1;height:100vh;height:100svh;min-height:0}}
+/* Phones and short screens: the poster pins once its bottom reaches the screen edge, then events slide up over it */
+@media not ((min-width:901px) and (min-height:700px)){.fmc-home .fmc-hero{position:sticky;top:var(--hero-pin,0px);z-index:1}}
 @media(prefers-reduced-motion:reduce){.fmc-home .fmc-hero{position:relative!important;height:auto!important}}
 @media(max-width:640px){.fmc-home .fmc-hero{min-height:0}.fmc-home .fmc-stage{--stage-top:28px;flex:none;padding-bottom:56px}.fmc-home .fmc-item-title{font-size:17px}.fmc-home .fmc-item-desc{font-size:14px;line-height:1.5}.fmc-home .fmc-soon{font-size:10px}.fmc-home .fmc-strip{gap:22px}}
 
