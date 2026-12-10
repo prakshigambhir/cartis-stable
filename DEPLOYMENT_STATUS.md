@@ -63,5 +63,5 @@ The events sheet now slides up over the pinned poster on phones and short screen
 ## Launch check - December 10, 2026 (published c95cae5, production verified serving launch1)
 Case titles show the observation then the question for the vet on its own line (new cases store the title as two lines; older one-line titles are split when shown). Continue with Google was briefly hidden, then restored on request (google1); while the provider is off, account.js shows an unavailable message instead of opening Google. View-transition promise rejections are silenced. Click sweep of every in-app button on desktop and phone: no page errors. Cache launch1.
 
-## December 10, 2026 (committed locally)
+## December 10, 2026 (published d968e28, production verified serving chomp1)
 Google provider enabled by the owner; verified the button opens Google's account chooser with redirect to the Supabase callback. Homepage carrot eating sway softened (max ~1.1° instead of 3°, smooth ease). Cache chomp1.
