@@ -349,3 +349,6 @@ body:not(.entry-mode) #modal .close{border-radius:50%;width:36px;height:36px;dis
 /* Case titles: question on its own line */
 .xp-title-obs,.xp-title-q{display:block}
 .xp-title-q{margin-top:4px;font-weight:400;color:#6b5444}
+
+/* Google sign-in stays hidden until Supabase reports the Google provider is on */
+body:not(.google-ready) #google-signin,body:not(.google-ready) #google-signin+.auth-divider{display:none!important}

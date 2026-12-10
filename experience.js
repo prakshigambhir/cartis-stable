@@ -2,7 +2,7 @@
 // Presentation only: saving, privacy checks, consent and review access use the existing functions.
 let xpState={owner:null,open:null};
 function xpReduced(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches}
-function xpTransition(change){if(typeof document!=='undefined'&&document.startViewTransition&&!xpReduced()){document.startViewTransition(()=>{change()});return}change()}
+function xpTransition(change){if(typeof document!=='undefined'&&document.startViewTransition&&!xpReduced()){const t=document.startViewTransition(()=>{change()});for(const k of ['ready','finished','updateCallbackDone'])t?.[k]?.catch?.(()=>{});return}change()}
 function xpVtName(id){const i=db.horses.findIndex(h=>h.id===id);return i<0?'none':'xph-'+i}
 
 // ---------- Stable: your horses, then one horse at a time ----------
@@ -88,3 +88,8 @@ function xpCaseTitle(obs,q){if(!q)return xpCut(obs,160);const o=xpCut(obs,q.leng
 function xpTitleHtml(inner){const m=String(inner).match(/^([\s\S]*?)\s*Question for the vet:\s*([\s\S]*)$/);return m?`<span class="xp-title-obs">${m[1]}</span><span class="xp-title-q">Question for the vet: ${m[2]}</span>`:inner}
 if(typeof rsList==='function'){const xpListBase=rsList;rsList=function(){return xpListBase().replace(/(<span class="rs-card-heading"><b>)([\s\S]*?)(<\/b>)/g,(_,a,b,c)=>a+xpTitleHtml(b)+c).replace(/(<div class="rs-deleted-row"><span>)([\s\S]*?)(<\/span><button)/g,(_,a,b,c)=>a+xpTitleHtml(b)+c)}}
 if(typeof exDetail==='function'){const xpDetailTitleBase=exDetail;exDetail=function(){const html=xpDetailTitleBase();const d=exState.detail;if(!d||d.kind!=='owner'||typeof html!=='string')return html;return html.replace(/(<div class="ex-section-head"><h2>)([\s\S]*?)(<\/h2>)/,(_,a,b,c)=>a+xpTitleHtml(b)+c)}}
+
+/* Only offer Google sign-in when the Google provider is actually switched on in Supabase */
+function xpGoogleSync(){if(typeof document==='undefined'||!document.body)return;document.body.classList.toggle('google-ready',window.xpGoogleOn===true)}
+if(typeof window!=='undefined'&&typeof fetch==='function'&&window.CARTIS_CLOUD?.url){fetch(window.CARTIS_CLOUD.url+'/auth/v1/settings',{headers:{apikey:window.CARTIS_CLOUD.publishableKey}}).then(r=>r.ok?r.json():null).then(j=>{window.xpGoogleOn=!!j?.external?.google;xpGoogleSync()}).catch(()=>{window.xpGoogleOn=false;xpGoogleSync()})}
+if(typeof render==='function'){const xpRenderGoogle=render;render=function(){const r=xpRenderGoogle.apply(this,arguments);xpGoogleSync();return r}}

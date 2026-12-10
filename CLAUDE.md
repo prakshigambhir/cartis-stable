@@ -36,7 +36,7 @@ The existing Supabase project feedmecarrot (reference odyzwnxidtxjughigycn) was 
 
 Installed: 20261120_expert_review.sql, 20261201_research_case_workflow.sql, 20261201_research_assignment_reservations.sql. The owner designated an existing account as Research Center administrator on December 3, 2026; membership was verified in the private database. No experts have been verified yet. Bootstrap any additional administrator only from an explicitly authorized existing user UUID; never guess or self-grant. Vets need independently verified, expiring category-specific qualifications. See EXPERT_REVIEW_SETUP.md.
 
-Email authentication is enabled. Google provider is disabled despite the client flow being wired. Read GOOGLE_AUTH_SETUP.md. Enter the Google client secret only in Supabase settings, and verify real Google login before claiming it works.
+Email authentication is enabled. Google provider is disabled despite the client flow being wired; experience.js hides Continue with Google until /auth/v1/settings reports external.google true, so enabling the provider in Supabase shows the button automatically. Read GOOGLE_AUTH_SETUP.md. Enter the Google client secret only in Supabase settings, and verify real Google login before claiming it works.
 
 ## Tests and deployment
 `npm --prefix tests ci` then `node scripts/test.mjs`. Tests parse frontend code, validate asset references and run isolated account/media/navigation/reminder/research/SQL tests. No real credentials needed. The legacy cloud-transfer test was updated to the current save pipeline.

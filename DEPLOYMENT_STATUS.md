@@ -57,5 +57,8 @@ Homepage untouched. Local commits on top of live rangebite1: reviewer form type 
 - Follow-up: no dark theme (camera and review are cream) and no heavy Anton type inside the app; titles and horse names use upright Instrument Serif. Homepage unchanged.
 No backend, schema, permission or Auction changes. Spacing pass: one edge margin per screen (24px desktop, 20px phone), close buttons aligned with content edges, true-centred top bar titles, phone drawing tools fit the screen, review drawer no longer overlaps the pop-ups. Photos: Add/Edit horse has Take a photo and Choose from library (same private upload pipeline and limits); each horse sheet shows a Photos gallery with a full-screen viewer and an Add photos tile. Pop-up windows (Add horse etc.) now have the same rounded corners and round close button as the cards. Cache round1. 25 suites pass (new experience.mjs); the two pglite suites could not run offline.
 
-## Homepage stacking on phones - December 10, 2026 (committed locally)
+## Homepage stacking on phones - December 10, 2026 (published, verified stackphone1)
 The events sheet now slides up over the pinned poster on phones and short screens too (sticky hero with --hero-pin set by fmcHeroPin). Desktop layout unchanged. Cache stackphone1.
+
+## Launch check - December 10, 2026 (committed locally)
+Case titles show the observation then the question for the vet on its own line (new cases store the title as two lines; older one-line titles are split when shown). Continue with Google is hidden until Supabase reports the Google provider enabled (it was off, so the button led to an error). View-transition promise rejections are silenced. Click sweep of every in-app button on desktop and phone: no page errors. Cache launch1.
