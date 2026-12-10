@@ -135,9 +135,9 @@ body .fmc-home .home-events-heading h2{margin:0 0 10px;font-family:Anton,Impact,
 .fmc-home .fmc-carrot-art mask circle:nth-child(3){animation-delay:1.4s}
 .fmc-home .fmc-carrot-art mask circle:nth-child(4){animation-delay:1.7s}
 .fmc-home .fmc-carrot-art mask circle:nth-child(5){animation-delay:2s}
-.fmc-home .fmc-carrot-wobble{transform-box:fill-box;transform-origin:50% 90%;animation:fmcChomp 1.7s .6s ease-out both}
+.fmc-home .fmc-carrot-wobble{transform-box:fill-box;transform-origin:50% 90%;animation:fmcChomp 1.8s .6s cubic-bezier(.45,0,.55,1) both}
 @keyframes fmcBite{from{transform:scale(0)}to{transform:scale(1)}}
-@keyframes fmcChomp{0%,100%{transform:none}8%{transform:rotate(-3deg)}16%{transform:rotate(1deg)}31%{transform:rotate(-2.5deg)}39%{transform:rotate(.8deg)}49%{transform:rotate(-2deg)}57%{transform:rotate(.6deg)}67%{transform:rotate(-1.6deg)}75%{transform:rotate(.4deg)}86%{transform:rotate(-.6deg)}}
+@keyframes fmcChomp{0%,100%{transform:none}10%{transform:rotate(-1.1deg)}22%{transform:rotate(.3deg)}35%{transform:rotate(-.9deg)}47%{transform:rotate(.2deg)}60%{transform:rotate(-.7deg)}72%{transform:rotate(.1deg)}86%{transform:rotate(-.3deg)}}
 @media(prefers-reduced-motion:reduce){.fmc-home .fmc-carrot-art mask circle,.fmc-home .fmc-carrot-wobble{animation:none!important}}
 
 /* One left edge for everything */
