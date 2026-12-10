@@ -89,7 +89,4 @@ function xpTitleHtml(inner){const m=String(inner).match(/^([\s\S]*?)\s*Question 
 if(typeof rsList==='function'){const xpListBase=rsList;rsList=function(){return xpListBase().replace(/(<span class="rs-card-heading"><b>)([\s\S]*?)(<\/b>)/g,(_,a,b,c)=>a+xpTitleHtml(b)+c).replace(/(<div class="rs-deleted-row"><span>)([\s\S]*?)(<\/span><button)/g,(_,a,b,c)=>a+xpTitleHtml(b)+c)}}
 if(typeof exDetail==='function'){const xpDetailTitleBase=exDetail;exDetail=function(){const html=xpDetailTitleBase();const d=exState.detail;if(!d||d.kind!=='owner'||typeof html!=='string')return html;return html.replace(/(<div class="ex-section-head"><h2>)([\s\S]*?)(<\/h2>)/,(_,a,b,c)=>a+xpTitleHtml(b)+c)}}
 
-/* Only offer Google sign-in when the Google provider is actually switched on in Supabase */
-function xpGoogleSync(){if(typeof document==='undefined'||!document.body)return;document.body.classList.toggle('google-ready',window.xpGoogleOn===true)}
-if(typeof window!=='undefined'&&typeof fetch==='function'&&window.CARTIS_CLOUD?.url){fetch(window.CARTIS_CLOUD.url+'/auth/v1/settings',{headers:{apikey:window.CARTIS_CLOUD.publishableKey}}).then(r=>r.ok?r.json():null).then(j=>{window.xpGoogleOn=!!j?.external?.google;xpGoogleSync()}).catch(()=>{window.xpGoogleOn=false;xpGoogleSync()})}
-if(typeof render==='function'){const xpRenderGoogle=render;render=function(){const r=xpRenderGoogle.apply(this,arguments);xpGoogleSync();return r}}
+
