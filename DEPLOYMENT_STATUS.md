@@ -60,5 +60,5 @@ No backend, schema, permission or Auction changes. Spacing pass: one edge margin
 ## Homepage stacking on phones - December 10, 2026 (published, verified stackphone1)
 The events sheet now slides up over the pinned poster on phones and short screens too (sticky hero with --hero-pin set by fmcHeroPin). Desktop layout unchanged. Cache stackphone1.
 
-## Launch check - December 10, 2026 (committed locally)
+## Launch check - December 10, 2026 (published c95cae5, production verified serving launch1)
 Case titles show the observation then the question for the vet on its own line (new cases store the title as two lines; older one-line titles are split when shown). Continue with Google is hidden until Supabase reports the Google provider enabled (it was off, so the button led to an error). View-transition promise rejections are silenced. Click sweep of every in-app button on desktop and phone: no page errors. Cache launch1.
